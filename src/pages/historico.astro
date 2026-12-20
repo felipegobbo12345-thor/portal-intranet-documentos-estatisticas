@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+import Mapa from '../components/Mapa.astro';
+import { eras, cprv, batalhoes, divisoes, galeria, fotoAnchietaSerra, fotoAnchietaPonte } from '../data/historico';
+// Companhias e bases de cada batalhão: cadastro de unidades do mapa
+import unidades from '../../fontes-mapa/dados/unidades_cprv.json';
+const numeroCia = (c: string) => Number((/\d+/.exec(c) || ['0'])[0]);
+const ciasDe = (n: number) =>
+  unidades.companhias.filter((c) => c.bprv === n).sort((a, b) => numeroCia(a.cia) - numeroCia(b.cia));
+const basesDe = (n: number) => unidades.bases.filter((b) => b.bprv === n).length;
+
+// marcos de todas as eras numa lista só (para a linha horizontal)
+const marcosLinha = eras.flatMap((era) =>
+  era.marcos.map((m, j) => ({ ...m, era: era.titulo, periodo: era.periodo, inicioEra: j === 0 }))
+);
+
+const secoes = [
+  ['origem', 'Origem'],
+  ['linha-do-tempo', 'Linha do tempo'],
+  ['cprv', 'O CPRv'],
+  ['memoria', 'Memória'],
+  ['batalhoes', 'Batalhões'],
+  ['mapa', 'Mapa'],
+];
+const numeros = [
+  ['1948', 'criação, na Via Anchieta'],
+  ['1979', 'criação do CPRv'],
+  ['6', 'batalhões rodoviários'],
+  ['10 de janeiro', 'Dia do Policial Militar Rodoviário'],
+];
+---
+
+<Base
+  titulo="Histórico"
+  descricao="A história da Polícia Militar Rodoviária de São Paulo, do CPRv e dos seus batalhões, desde a criação em 10 de janeiro de 1948 na Via Anchieta."
+  rodapeColado
+>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <script is:inline src="/vendor/leaflet/leaflet.js" defer></script>
+    <script is:inline src="/vendor/protomaps-leaflet.js" defer></script>
+    <script is:inline src="/js/mapa.js" defer></script>
+  </Fragment>
+
+  <TituloPagina titulo="Histórico" subtitulo="A trajetória do Policiamento Rodoviário no Estado de São Paulo, de 1948 até hoje." foto="/img/historico/via-anchieta-serra.webp" />
+
+  <!-- Navegação da página -->
+  <nav class="historico-nav" aria-label="Seções do histórico" data-nav-secoes>
+    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+      <ul class="historico-nav__lista justify-start md:justify-center">
+        {
+          secoes.map(([id, rotulo]) => (
+            <li>
+              <a href={`#${id}`} class="historico-nav__link" data-secao={id}>
+                {rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Origem -->
+  <section id="origem" class="historico-secao mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <p class="font-titulo text-sm tracking-widest text-pm-ouro uppercase">10 de janeiro de 1948</p>
+        <h2 class="mt-1 font-titulo text-3xl text-white uppercase">Onde tudo começou</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-4 text-neutral-300">
+          Pelo Decreto Estadual nº 17.868 nasceu o <strong class="text-white">Grupo Especial de Polícia Rodoviária</strong>:
+          sessenta homens, ex-combatentes da Força Expedicionária Brasileira, comandados pelo 1º Tenente José de Pina
+          Figueiredo, da então Força Pública, com a missão de patrulhar a recém-inaugurada Rodovia Anchieta.
+        </p>
+        <p class="mt-3 text-neutral-300">
+          Desde 2015, a data é o <strong class="text-white">Dia do Policial Militar Rodoviário</strong> (Lei nº 16.075).
+          Os integrantes do Policiamento Rodoviário são conhecidos como os
+          <strong class="text-pm-ouro-claro">“Anjos do Asfalto”</strong>.
+        </p>
+      </div>
+      <figure class="historico-foto">
+        <img src={fotoAnchietaSerra.src} alt={fotoAnchietaSerra.alt} width={fotoAnchietaSerra.largura} height={fotoAnchietaSerra.altura} />
+        <figcaption>{fotoAnchietaSerra.legenda}</figcaption>
+      </figure>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {
+        numeros.map(([n, t]) => (
+          <li class="cartao p-4 text-center">
+            <p class="font-titulo text-3xl text-pm-ouro">{n}</p>
+            <p class="mt-1 text-sm text-neutral-400">{t}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Faixa com foto antiga -->
+  <div id="linha-do-tempo" class="historico-secao historico-faixa mt-16">
+    <img src={fotoAnchietaPonte.src} alt={fotoAnchietaPonte.alt} width={fotoAnchietaPonte.largura} height={fotoAnchietaPonte.altura} loading="lazy" />
+    <div class="historico-faixa__texto">
+      <p class="font-titulo text-sm tracking-widest text-pm-ouro-claro uppercase">1948 – hoje</p>
+      <h2 class="font-titulo text-3xl text-white uppercase sm:text-4xl">Linha do tempo</h2>
+    </div>
+  </div>
+
+  <!-- Linha do tempo HORIZONTAL: anos numa linha; clicar num ano mostra o marco logo abaixo -->
+  <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8" aria-label="Linha do tempo">
+    <div class="linha-h" data-linha-h>
+      <button type="button" class="linha-h__seta" data-linha-anterior aria-label="Marco anterior">‹</button>
+      <div class="linha-h__trilho" data-linha-trilho>
+        <ol class="linha-h__lista" role="tablist" aria-label="Anos da linha do tempo">
+          {
+            marcosLinha.map((m, i) => (
+              <li class:list={['linha-h__item', { 'linha-h__item--era': m.inicioEra }]}>
+                {m.inicioEra && <span class="linha-h__era">{m.era}</span>}
+                <button
+                  type="button"
+                  role="tab"
+                  id={`ano-${i}`}
+                  class="linha-h__ano"
+                  data-marco={i}
+                  aria-controls={`marco-${i}`}
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                >
+                  <span class="linha-h__ponto" aria-hidden="true"></span>
+                  <span class="linha-h__rotulo">{m.ano}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <button type="button" class="linha-h__seta" data-linha-proximo aria-label="Próximo marco">›</button>
+      <button type="button" class="linha-h__play" data-linha-play aria-pressed="false" aria-label="Pausar a passagem automática" title="Pausar">
+        <svg class="linha-h__icone-pausa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"></path></svg>
+        <svg class="linha-h__icone-play" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4l13 8-13 8z"></path></svg>
+      </button>
+    </div>
+    <div class="linha-h__progresso" aria-hidden="true"><span data-linha-barra></span></div>
+
+    <div class="linha-h__detalhes">
+      {
+        marcosLinha.map((m, i) => (
+          <article
+            id={`marco-${i}`}
+            role="tabpanel"
+            aria-labelledby={`ano-${i}`}
+            data-detalhe={i}
+            class:list={['linha-h__detalhe', { 'linha-h__detalhe--foto': !!m.foto }]}
+          >
+            <div>
+              <p class="linha-h__era-tag">{m.periodo} · {m.era}</p>
+              <p class="mt-2 font-titulo text-3xl text-pm-ouro">
+                {m.ano}
+                {m.data && <span class="ml-2 text-lg text-neutral-400 normal-case">· {m.data}</span>}
+              </p>
+              <h3 class="font-titulo text-2xl text-white uppercase">{m.titulo}</h3>
+              <p class="mt-3 text-neutral-300">{m.texto}</p>
+              <p class="linha-h__contador">{i + 1} de {marcosLinha.length}</p>
+            </div>
+            {m.foto && (
+              <figure class="historico-foto">
+                <img src={m.foto.src} alt={m.foto.alt} width={m.foto.largura} height={m.foto.altura} loading="lazy" />
+                <figcaption>{m.foto.legenda}</figcaption>
+              </figure>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- CPRv -->
+  <section id="cprv" class="historico-secao mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+    <div class="cprv-bloco">
+      <div class="cprv-bloco__topo">
+        <img src="/img/logo-cprv.webp" alt="" aria-hidden="true" width="923" height="417" loading="lazy" class="brilho-logo h-14 w-auto sm:h-16" />
+        <div>
+          <p class="font-titulo text-sm tracking-widest text-pm-ouro uppercase">Criado em {cprv.criacao}</p>
+          <h2 class="font-titulo text-2xl leading-tight text-white uppercase sm:text-3xl">O Comando de Policiamento Rodoviário</h2>
+        </div>
+      </div>
+      <ul class="cprv-bloco__cards">
+        {
+          cprv.cards.map((c) => (
+            <li class="cprv-card">
+              <p class="cprv-card__rotulo">{c.rotulo}</p>
+              <p class="mt-2 text-neutral-300">{c.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 class="mt-10 font-titulo text-lg text-white uppercase">Como o Estado foi dividido</h3>
+      <ol class="cprv-divisoes">
+        {
+          divisoes.map((d) => (
+            <li class="cprv-divisao">
+              <p class="cprv-divisao__ano">{d.ano}</p>
+              <p class="cprv-divisao__qtd">{d.qtd}<span>{d.qtd === 1 ? 'batalhão' : 'batalhões'}</span></p>
+              <p class="cprv-divisao__pontos" aria-hidden="true">
+                {Array.from({ length: d.qtd }, (_, i) => <span class:list={['cprv-ponto', `bprv-${i + 1}`]} />)}
+              </p>
+              <p class="cprv-divisao__texto">{d.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Memória -->
+  <section id="memoria" class="historico-secao mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Memória</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="historico-galeria mt-6">
+      {
+        galeria.map((f) => (
+          <li class="historico-galeria__item">
+            <a href={f.src} target="_blank" rel="noopener" class="block h-full" title="Ver em tamanho maior">
+              <figure class="historico-foto historico-foto--galeria h-full">
+                <img src={f.src} alt={f.alt} width={f.largura} height={f.altura} loading="lazy" />
+                <figcaption>{f.legenda}</figcaption>
+              </figure>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Batalhões: cada cartão abre o mapa (no fim da página) filtrado no batalhão, com as Companhias -->
+  <section id="batalhoes" class="historico-secao mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Os batalhões rodoviários</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 text-neutral-400">Clique em um batalhão para ver no mapa a área dele e as suas Companhias.</p>
+    <ul class="historico-batalhoes mt-6">
+      {
+        batalhoes.map((b) => (
+          <li>
+            <a
+              href="#mapa"
+              data-mapa-bprv={b.numero}
+              class:list={['cartao historico-batalhao', `historico-batalhao--${b.numero}`]}
+              aria-label={`${b.numero}º BPRv — ver no mapa a área e as Companhias`}
+            >
+              <div class="flex items-center gap-4">
+                <span class:list={['historico-bprv', `bprv-${b.numero}`]}>{b.numero}º</span>
+                <div>
+                  <p class="font-titulo text-lg leading-tight text-white uppercase">{b.numero}º BPRv</p>
+                  <p class="text-sm text-neutral-400">Sede: {b.sede}</p>
+                  {b.nome && <p class="text-xs text-pm-ouro-claro">“{b.nome}”</p>}
+                </div>
+              </div>
+              <p class="mt-4 text-xs font-semibold tracking-wide text-pm-ouro-claro uppercase">
+                Criação: {b.criacao}
+                {b.ato && <span class="block font-normal text-neutral-500 normal-case">{b.ato}</span>}
+              </p>
+              <ul class="historico-batalhao__lista">
+                {b.destaques.map((d) => <li>{d}</li>)}
+              </ul>
+              <div class="historico-batalhao__cias">
+                <p class="text-xs font-semibold tracking-wide text-neutral-400 uppercase">
+                  {ciasDe(b.numero).length} Companhias · {basesDe(b.numero)} Bases
+                </p>
+                <ul>
+                  {ciasDe(b.numero).map((c) => (
+                    <li><b>{numeroCia(c.cia)}ª Cia</b> {c.municipio}</li>
+                  ))}
+                </ul>
+              </div>
+              <span class="historico-batalhao__mapa">Ver no mapa →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Mapa (último, colado no rodapé) -->
+  <Mapa />
+</Base>

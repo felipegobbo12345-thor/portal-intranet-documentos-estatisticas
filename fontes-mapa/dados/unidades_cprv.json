@@ -1,0 +1,335 @@
+{
+ "batalhoes": [
+  {
+   "bprv": null,
+   "unidade": "Sede (exemplo)",
+   "municipio": "Vila Aurora",
+   "endereco": "Avenida Exemplo, 1000",
+   "lat": -22.5,
+   "lon": -48.199999999999996,
+   "telefone": "(11) 0000-1001"
+  },
+  {
+   "bprv": 1,
+   "unidade": "1º BPRv",
+   "municipio": "Serra Azul",
+   "endereco": "Rua Fictícia, 100",
+   "lat": -22.65,
+   "lon": -49.2,
+   "telefone": "(11) 0000-6269"
+  },
+  {
+   "bprv": 2,
+   "unidade": "2º BPRv",
+   "municipio": "Monte Alegre",
+   "endereco": "Rua Fictícia, 200",
+   "lat": -22.65,
+   "lon": -48.4,
+   "telefone": "(11) 0000-7377"
+  },
+  {
+   "bprv": 3,
+   "unidade": "3º BPRv",
+   "municipio": "Lagoa Seca",
+   "endereco": "Rua Fictícia, 300",
+   "lat": -22.65,
+   "lon": -47.6,
+   "telefone": "(11) 0000-9464"
+  },
+  {
+   "bprv": 4,
+   "unidade": "4º BPRv",
+   "municipio": "Pedra Branca",
+   "endereco": "Rua Fictícia, 400",
+   "lat": -21.95,
+   "lon": -49.2,
+   "telefone": "(11) 0000-7533"
+  },
+  {
+   "bprv": 5,
+   "unidade": "5º BPRv",
+   "municipio": "Porto Real",
+   "endereco": "Rua Fictícia, 500",
+   "lat": -21.95,
+   "lon": -48.4,
+   "telefone": "(11) 0000-1082"
+  },
+  {
+   "bprv": 6,
+   "unidade": "6º BPRv",
+   "municipio": "Vila Aurora",
+   "endereco": "Rua Fictícia, 600",
+   "lat": -21.95,
+   "lon": -47.6,
+   "telefone": "(11) 0000-8746"
+  }
+ ],
+ "companhias": [
+  {
+   "bprv": 1,
+   "cia": "1ªCia",
+   "municipio": "Serra Azul",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -23.049999999999997,
+   "lon": -48.8,
+   "telefone": "(11) 0000-6190"
+  },
+  {
+   "bprv": 1,
+   "cia": "2ªCia",
+   "municipio": "Rio Claro do Sul",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.949999999999996,
+   "lon": -48.9,
+   "telefone": "(11) 0000-5136"
+  },
+  {
+   "bprv": 2,
+   "cia": "1ªCia",
+   "municipio": "Monte Alegre",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -23.049999999999997,
+   "lon": -47.99999999999999,
+   "telefone": "(11) 0000-5847"
+  },
+  {
+   "bprv": 2,
+   "cia": "2ªCia",
+   "municipio": "Boa Vista",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.949999999999996,
+   "lon": -48.099999999999994,
+   "telefone": "(11) 0000-6289"
+  },
+  {
+   "bprv": 3,
+   "cia": "1ªCia",
+   "municipio": "Lagoa Seca",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -23.049999999999997,
+   "lon": -47.199999999999996,
+   "telefone": "(11) 0000-7858"
+  },
+  {
+   "bprv": 3,
+   "cia": "2ªCia",
+   "municipio": "Santa Luz",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.949999999999996,
+   "lon": -47.3,
+   "telefone": "(11) 0000-3092"
+  },
+  {
+   "bprv": 4,
+   "cia": "1ªCia",
+   "municipio": "Pedra Branca",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -22.349999999999998,
+   "lon": -48.8,
+   "telefone": "(11) 0000-1622"
+  },
+  {
+   "bprv": 4,
+   "cia": "2ªCia",
+   "municipio": "Nova Esperança",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.249999999999996,
+   "lon": -48.9,
+   "telefone": "(11) 0000-3291"
+  },
+  {
+   "bprv": 5,
+   "cia": "1ªCia",
+   "municipio": "Porto Real",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -22.349999999999998,
+   "lon": -47.99999999999999,
+   "telefone": "(11) 0000-9372"
+  },
+  {
+   "bprv": 5,
+   "cia": "2ªCia",
+   "municipio": "Bela Vista",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.249999999999996,
+   "lon": -48.099999999999994,
+   "telefone": "(11) 0000-5026"
+  },
+  {
+   "bprv": 6,
+   "cia": "1ªCia",
+   "municipio": "Vila Aurora",
+   "endereco": "Estrada Modelo, 10",
+   "lat": -22.349999999999998,
+   "lon": -47.199999999999996,
+   "telefone": "(11) 0000-5491"
+  },
+  {
+   "bprv": 6,
+   "cia": "2ªCia",
+   "municipio": "Campo Verde",
+   "endereco": "Estrada Modelo, 11",
+   "lat": -22.249999999999996,
+   "lon": -47.3,
+   "telefone": "(11) 0000-4046"
+  }
+ ],
+ "bases": [
+  {
+   "bprv": 1,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "901/1",
+   "rodovia": "SP-901",
+   "denominacao": "Rodovia Exemplo 1",
+   "km": "23,000",
+   "municipio": "Serra Azul",
+   "lat": -23,
+   "lon": -49.150000000000006,
+   "telefone": "(11) 0000-3085"
+  },
+  {
+   "bprv": 1,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "901/2",
+   "rodovia": "SP-901",
+   "denominacao": "Rodovia Exemplo 1",
+   "km": "69,000",
+   "municipio": "Rio Claro do Sul",
+   "lat": -22.75,
+   "lon": -48.8,
+   "telefone": "(11) 0000-7127"
+  },
+  {
+   "bprv": 2,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "902/1",
+   "rodovia": "SP-902",
+   "denominacao": "Rodovia Exemplo 2",
+   "km": "23,000",
+   "municipio": "Monte Alegre",
+   "lat": -23,
+   "lon": -48.35000000000001,
+   "telefone": "(11) 0000-8946"
+  },
+  {
+   "bprv": 2,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "902/2",
+   "rodovia": "SP-902",
+   "denominacao": "Rodovia Exemplo 2",
+   "km": "69,000",
+   "municipio": "Boa Vista",
+   "lat": -22.75,
+   "lon": -48,
+   "telefone": "(11) 0000-9247"
+  },
+  {
+   "bprv": 3,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "903/1",
+   "rodovia": "SP-903",
+   "denominacao": "Rodovia Exemplo 3",
+   "km": "23,000",
+   "municipio": "Lagoa Seca",
+   "lat": -23,
+   "lon": -47.55,
+   "telefone": "(11) 0000-9440"
+  },
+  {
+   "bprv": 3,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "903/2",
+   "rodovia": "SP-903",
+   "denominacao": "Rodovia Exemplo 3",
+   "km": "69,000",
+   "municipio": "Santa Luz",
+   "lat": -22.75,
+   "lon": -47.2,
+   "telefone": "(11) 0000-7189"
+  },
+  {
+   "bprv": 4,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "904/1",
+   "rodovia": "SP-904",
+   "denominacao": "Rodovia Exemplo 4",
+   "km": "23,000",
+   "municipio": "Pedra Branca",
+   "lat": -22.299999999999997,
+   "lon": -49.150000000000006,
+   "telefone": "(11) 0000-9302"
+  },
+  {
+   "bprv": 4,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "904/2",
+   "rodovia": "SP-904",
+   "denominacao": "Rodovia Exemplo 4",
+   "km": "69,000",
+   "municipio": "Nova Esperança",
+   "lat": -22.05,
+   "lon": -48.8,
+   "telefone": "(11) 0000-5424"
+  },
+  {
+   "bprv": 5,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "905/1",
+   "rodovia": "SP-905",
+   "denominacao": "Rodovia Exemplo 5",
+   "km": "23,000",
+   "municipio": "Porto Real",
+   "lat": -22.299999999999997,
+   "lon": -48.35000000000001,
+   "telefone": "(11) 0000-1920"
+  },
+  {
+   "bprv": 5,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "905/2",
+   "rodovia": "SP-905",
+   "denominacao": "Rodovia Exemplo 5",
+   "km": "69,000",
+   "municipio": "Bela Vista",
+   "lat": -22.05,
+   "lon": -48,
+   "telefone": "(11) 0000-8256"
+  },
+  {
+   "bprv": 6,
+   "cia": "1ªCia",
+   "pel": "1ºPel",
+   "bop": "906/1",
+   "rodovia": "SP-906",
+   "denominacao": "Rodovia Exemplo 6",
+   "km": "23,000",
+   "municipio": "Vila Aurora",
+   "lat": -22.299999999999997,
+   "lon": -47.55,
+   "telefone": "(11) 0000-6164"
+  },
+  {
+   "bprv": 6,
+   "cia": "2ªCia",
+   "pel": "1ºPel",
+   "bop": "906/2",
+   "rodovia": "SP-906",
+   "denominacao": "Rodovia Exemplo 6",
+   "km": "69,000",
+   "municipio": "Campo Verde",
+   "lat": -22.05,
+   "lon": -47.2,
+   "telefone": "(11) 0000-9247"
+  }
+ ]
+}

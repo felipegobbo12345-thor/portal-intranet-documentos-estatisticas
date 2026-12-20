@@ -1,0 +1,41 @@
+---
+// Criar/trocar a senha (obrigatório no primeiro acesso, com a senha provisória).
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+---
+
+<Base titulo="Criar senha" descricao="Criação da senha de acesso às estatísticas do CPRv.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/nova-senha.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Área restrita" subtitulo="Crie a sua senha pessoal de acesso às estatísticas." />
+
+  <section class="mx-auto max-w-md px-4 py-12">
+    <form class="acesso-cartao" data-nova-senha novalidate>
+      <h2 class="font-titulo text-xl text-white uppercase">Criar senha</h2>
+      <p class="acesso-dica" data-aviso-provisoria hidden>Você entrou com a senha provisória. Para continuar, crie a sua senha pessoal.</p>
+      <input type="text" name="usuario" autocomplete="username" hidden />
+      <label class="acesso-campo">
+        <span>Senha atual (ou provisória)</span>
+        <input name="atual" type="password" autocomplete="current-password" maxlength="128" required />
+      </label>
+      <label class="acesso-campo">
+        <span>Senha nova</span>
+        <input name="nova" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+      </label>
+      <label class="acesso-campo">
+        <span>Repita a senha nova</span>
+        <input name="confirmar" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+      </label>
+      <ul class="acesso-regras">
+        <li>pelo menos 10 caracteres, com letras e números;</li>
+        <li>não pode conter o seu usuário;</li>
+        <li>é pessoal: não anote nem compartilhe.</li>
+      </ul>
+      <p class="acesso-msg" data-msg role="alert" hidden></p>
+      <button type="submit" class="acesso-botao">Salvar senha</button>
+    </form>
+  </section>
+</Base>

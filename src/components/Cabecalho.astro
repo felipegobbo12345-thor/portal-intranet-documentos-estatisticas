@@ -1,0 +1,124 @@
+---
+import { navegacao } from '../data/navegacao';
+import { site } from '../data/site';
+
+const normalizar = (p: string) => p.replace(/\/+$/, '') || '/';
+const atual = normalizar(Astro.url.pathname);
+---
+
+<header class="cabecalho text-white">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-8">
+    <!-- Brasão da PM (site oficial) e brasão do Policiamento Rodoviário (página inicial) -->
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <a
+        href="https://www.policiamilitar.sp.gov.br/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition hover:scale-105"
+        aria-label="Site oficial da Polícia Militar do Estado de São Paulo (abre em nova aba)"
+        title="Site oficial da PMESP"
+      >
+        <img
+          src="/img/logo-pmesp.webp"
+          alt="Logotipo da Polícia Militar do Estado de São Paulo"
+          width="480"
+          height="399"
+          class="brilho-suave h-10 w-auto sm:h-14 lg:h-[4.5rem]"
+        />
+      </a>
+      <a href="/" class="transition hover:scale-105" aria-label="Página inicial" title="Policiamento Rodoviário">
+        <img
+          src="/img/brasao-rodoviario-160.webp"
+          srcset="/img/brasao-rodoviario-96.webp 81w, /img/brasao-rodoviario-160.webp 135w, /img/brasao-rodoviario-240.webp 203w"
+          sizes="(min-width: 1024px) 61px, (min-width: 640px) 48px, 34px"
+          alt="Brasão do Policiamento Rodoviário"
+          width="135"
+          height="160"
+          class="brasao-nitido h-10 w-auto sm:h-14 lg:h-[4.5rem]"
+        />
+      </a>
+    </div>
+
+    <a href="/" class="min-w-0 flex-1 text-center" aria-label={`${site.sigla} - ${site.nome} - página inicial`}>
+      <p class="texto-neon font-neon leading-tight font-extrabold">
+        <span class="inicial block text-[clamp(1.15rem,3.6vw,1.9rem)] tracking-wider xl:inline">{site.sigla}</span>
+        <span class="mx-3 hidden text-[1.6rem] text-pm-ouro/60 xl:inline" aria-hidden="true">|</span>
+        <span class="block text-[clamp(0.72rem,2.3vw,1.6rem)] xl:inline">
+          <span class="inicial">C</span>omando de <span class="inicial">P</span>oliciamento <span class="inicial">R</span>odo<span class="inicial">v</span>iário
+        </span>
+      </p>    </a>
+
+    <!-- Logo do Policiamento Rodoviário: abre o Instagram da Escola de Policiamento Rodoviário (nova aba) -->
+    <a
+      href="https://www.instagram.com/escoladopoliciamentorodoviario/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 transition hover:scale-105"
+      aria-label="Instagram da Escola de Policiamento Rodoviário (abre em nova aba)"
+      title="Escola de Policiamento Rodoviário no Instagram"
+    >
+      <img
+        src="/img/logo-cprv.webp"
+        alt="Logotipo do Policiamento Rodoviário de São Paulo"
+        width="923"
+        height="417"
+        class="brilho-logo h-10 w-auto sm:h-14 lg:h-[4.6rem] xl:h-20"
+      />
+    </a>
+  </div>
+
+  <nav aria-label="Menu principal" class="border-t border-white/10 bg-black/30">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        id="botao-menu"
+        class="flex w-full items-center justify-between py-3 font-titulo tracking-wide uppercase lg:hidden"
+        aria-expanded="false"
+        aria-controls="lista-menu"
+      >
+        Menu
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        </svg>
+      </button>
+
+      <ul
+        id="lista-menu"
+        class="hidden flex-col divide-y divide-white/5 pb-3 lg:flex lg:flex-row lg:items-center lg:justify-center lg:gap-1 lg:divide-y-0 lg:pb-0"
+      >
+        {
+          navegacao.map((item) => {
+            // ativo também nas subpáginas (ex.: /documentos/normas/ acende "Documentos")
+            const alvo = normalizar(item.href);
+            const ativo = alvo === atual || (alvo !== '/' && !alvo.includes('#') && atual.startsWith(alvo + '/'))
+              || (alvo === '/documentos' && atual === '/estatisticas'); // Estatísticas fica dentro de Documentos > P3
+            return (
+              <li class:list={[item.filhos && 'menu-sub']}>
+                <a
+                  href={item.href}
+                  aria-current={ativo ? 'page' : undefined}
+                  class:list={[
+                    'block px-3 py-3 font-titulo text-[0.95rem] tracking-wide uppercase transition-colors hover:text-pm-ouro lg:px-1.5 lg:text-[0.85rem] xl:px-3 xl:text-[0.95rem]',
+                    ativo ? 'texto-neon lg:border-b-2 lg:border-pm-ouro' : 'text-neutral-200',
+                  ]}
+                >
+                  {item.rotulo}
+                  {item.filhos && <span class="menu-sub__seta" aria-hidden="true">▾</span>}
+                </a>
+                {item.filhos && (
+                  <ul class="menu-sub__lista" aria-label={`Seções de ${item.rotulo}`}>
+                    {item.filhos.map((f) => (
+                      <li>
+                        <a href={f.href} aria-current={normalizar(f.href) === atual ? 'page' : undefined}>{f.rotulo}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </nav>
+</header>

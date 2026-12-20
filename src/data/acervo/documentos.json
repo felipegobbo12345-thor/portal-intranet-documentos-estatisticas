@@ -1,0 +1,248 @@
+[
+ {
+  "grupo": "academicos",
+  "tipo": "",
+  "orgao": "",
+  "numero": "",
+  "ano": "2025",
+  "titulo": "Uso de dados abertos para planejamento de fiscalização em rodovias (exemplo)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 888,
+  "autor": "Autor Fictício A",
+  "curso": "Especialização (exemplo)"
+ },
+ {
+  "grupo": "academicos",
+  "tipo": "",
+  "orgao": "",
+  "numero": "",
+  "ano": "2024",
+  "titulo": "Indicadores de desempenho em policiamento rodoviário: um estudo de caso fictício",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 464,
+  "autor": "Autor Fictício B",
+  "curso": "Mestrado (exemplo)"
+ },
+ {
+  "grupo": "academicos",
+  "tipo": "",
+  "orgao": "",
+  "numero": "",
+  "ano": "2023",
+  "titulo": "Tecnologia embarcada em viaturas: proposta de avaliação (exemplo)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 780,
+  "autor": "Autor Fictício C",
+  "curso": "Doutorado (exemplo)"
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "resolucoes",
+  "orgao": "",
+  "numero": "100",
+  "ano": "2023",
+  "titulo": "Documento de exemplo de resolucoes nº 100",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 128
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "resolucoes",
+  "orgao": "",
+  "numero": "101",
+  "ano": "2024",
+  "titulo": "Documento de exemplo de resolucoes nº 101",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 236
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "resolucoes",
+  "orgao": "",
+  "numero": "102",
+  "ano": "2025",
+  "titulo": "Documento de exemplo de resolucoes nº 102",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 58
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "deliberacoes",
+  "orgao": "",
+  "numero": "110",
+  "ano": "2023",
+  "titulo": "Documento de exemplo de deliberacoes nº 110",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 97
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "deliberacoes",
+  "orgao": "",
+  "numero": "111",
+  "ano": "2024",
+  "titulo": "Documento de exemplo de deliberacoes nº 111",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 593
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "deliberacoes",
+  "orgao": "",
+  "numero": "112",
+  "ano": "2025",
+  "titulo": "Documento de exemplo de deliberacoes nº 112",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 287
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "portarias",
+  "orgao": "",
+  "numero": "120",
+  "ano": "2023",
+  "titulo": "Documento de exemplo de portarias nº 120",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 426
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "portarias",
+  "orgao": "",
+  "numero": "121",
+  "ano": "2024",
+  "titulo": "Documento de exemplo de portarias nº 121",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 532
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "portarias",
+  "orgao": "",
+  "numero": "122",
+  "ano": "2025",
+  "titulo": "Documento de exemplo de portarias nº 122",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 887
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "leis",
+  "orgao": "",
+  "numero": "130",
+  "ano": "2023",
+  "titulo": "Documento de exemplo de leis nº 130",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 287
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "leis",
+  "orgao": "",
+  "numero": "131",
+  "ano": "2024",
+  "titulo": "Documento de exemplo de leis nº 131",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 578
+ },
+ {
+  "grupo": "legislacao",
+  "tipo": "leis",
+  "orgao": "",
+  "numero": "132",
+  "ano": "2025",
+  "titulo": "Documento de exemplo de leis nº 132",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 62
+ },
+ {
+  "grupo": "normas",
+  "tipo": "notas-de-instrucao",
+  "orgao": "",
+  "numero": "1",
+  "ano": "2024",
+  "titulo": "Texto fictício de notas de instrucao (exemplo 1)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 309
+ },
+ {
+  "grupo": "normas",
+  "tipo": "notas-de-instrucao",
+  "orgao": "",
+  "numero": "2",
+  "ano": "2025",
+  "titulo": "Texto fictício de notas de instrucao (exemplo 2)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 194
+ },
+ {
+  "grupo": "normas",
+  "tipo": "normas-de-servico",
+  "orgao": "",
+  "numero": "3",
+  "ano": "2024",
+  "titulo": "Texto fictício de normas de servico (exemplo 3)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 451
+ },
+ {
+  "grupo": "normas",
+  "tipo": "normas-de-servico",
+  "orgao": "",
+  "numero": "4",
+  "ano": "2025",
+  "titulo": "Texto fictício de normas de servico (exemplo 4)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 507
+ },
+ {
+  "grupo": "normas",
+  "tipo": "notas-de-servico",
+  "orgao": "",
+  "numero": "5",
+  "ano": "2024",
+  "titulo": "Texto fictício de notas de servico (exemplo 5)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 752
+ },
+ {
+  "grupo": "normas",
+  "tipo": "notas-de-servico",
+  "orgao": "",
+  "numero": "6",
+  "ano": "2025",
+  "titulo": "Texto fictício de notas de servico (exemplo 6)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 370
+ },
+ {
+  "grupo": "normas",
+  "tipo": "ordens-de-servico",
+  "orgao": "",
+  "numero": "7",
+  "ano": "2024",
+  "titulo": "Texto fictício de ordens de servico (exemplo 7)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 295
+ },
+ {
+  "grupo": "normas",
+  "tipo": "ordens-de-servico",
+  "orgao": "",
+  "numero": "8",
+  "ano": "2025",
+  "titulo": "Texto fictício de ordens de servico (exemplo 8)",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 74
+ },
+ {
+  "grupo": "manuais",
+  "tipo": "manuais",
+  "orgao": "",
+  "numero": "",
+  "ano": "2024",
+  "titulo": "Manual de exemplo do sistema",
+  "url": "/demo/documento-exemplo.pdf",
+  "kb": 657
+ }
+]

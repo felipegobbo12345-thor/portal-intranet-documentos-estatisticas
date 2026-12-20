@@ -1,0 +1,40 @@
+{
+  "name": "site-cprv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional do Comando de Policiamento Rodoviário (CPRv) - PMESP",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:rede": "astro dev --host",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "preview:rede": "astro preview --host",
+    "check": "astro check",
+    "seguranca": "npm audit --omit=dev",
+    "imagens": "node scripts/tratar-imagens.mjs",
+    "mapa": "node scripts/preparar-mapa.mjs",
+    "acervo": "node scripts/preparar-acervo.mjs",
+    "acervo:busca": "node scripts/indexar-textos.mjs",
+    "acervo:otimizar": "node scripts/otimizar-pdfs.mjs",
+    "paginas-antigas": "node scripts/importar-paginas-antigas.mjs",
+    "pacote:intranet": "astro check && node scripts/pacote-intranet.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/orbitron": "5.3.0",
+    "@fontsource/oswald": "5.3.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.10",
+    "jspdf": "4.2.1",
+    "leaflet": "1.9.4",
+    "protomaps-leaflet": "5.1.0",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "prettier": "3.9.10",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "5.9.3"
+  }
+}

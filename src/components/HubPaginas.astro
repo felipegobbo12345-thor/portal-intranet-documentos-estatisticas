@@ -1,0 +1,43 @@
+---
+// Honrarias (páginas trazidas do site antigo), mostradas na página Redes Sociais.
+import { secoes, paginasDa, tituloBonito, type PaginaAntiga } from '../data/paginas-antigas';
+
+interface Props {
+  secao: PaginaAntiga['secao'];
+}
+const { secao } = Astro.props;
+const s = secoes[secao];
+const paginas = paginasDa(secao);
+const grupos = s.grupos.map((g) => ({
+  nome: g,
+  itens: paginas.filter((p) => p.grupo === g).map((p) => ({ href: `${s.href}${p.slug}/`, titulo: tituloBonito(p.titulo), texto: p.resumo, capa: p.capa })),
+})).filter((g) => g.itens.length);
+const corta = (t: string) => (t.length > 140 ? t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : t);
+---
+
+<section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+  <h2 class="font-titulo text-2xl text-white uppercase">{s.titulo}</h2>
+  <div class="divisor-ouro mt-2"></div>
+  <p class="mt-4 max-w-3xl text-neutral-300">{s.descricao}</p>
+
+  {
+    grupos.map((g) => (
+      <div class="mt-6">
+        {grupos.length > 1 && <h3 class="font-titulo text-lg tracking-wide text-pm-ouro uppercase">{g.nome}</h3>}
+        <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {g.itens.map((i) => (
+            <li>
+              <a href={i.href} class="cartao cartao--interativo hub-pagina">
+                {i.capa && <img src={i.capa.url} alt="" aria-hidden="true" width={i.capa.w} height={i.capa.h} loading="lazy" decoding="async" class="hub-pagina__capa" />}
+                <span class="hub-pagina__corpo">
+                  <span class="doc-secao__titulo">{i.titulo}</span>
+                  {i.texto && <span class="doc-secao__texto">{corta(i.texto)}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</section>

@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Rodar site (só nesta máquina)",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "Rodar site (visível na rede interna)",
+      "type": "npm",
+      "script": "dev:rede",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Gerar versão final (pasta dist)",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verificar vulnerabilidades",
+      "type": "npm",
+      "script": "seguranca",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+---
+import { site, contato } from '../data/site';
+interface Props {
+  /** sem espaço acima: a última seção da página encosta no rodapé */
+  colado?: boolean;
+}
+const { colado = false } = Astro.props;
+const ano = new Date().getFullYear();
+---
+
+<footer class:list={['border-t border-pm-ouro/30 bg-pm-escuro text-neutral-400', colado ? 'mt-0' : 'mt-16']}>
+  <!-- Compromisso da Polícia Militar, em destaque em todas as páginas -->
+  <div class="rodape-compromisso">
+    <figure class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-9 text-center sm:px-6 lg:px-8">
+      <div class="flex items-center justify-center gap-5" aria-hidden="true">
+        <img src="/img/logo-pmesp.webp" alt="" width="480" height="399" loading="lazy" class="h-12 w-auto sm:h-16" />
+        <img src="/img/brasao-rodoviario-160.webp" srcset="/img/brasao-rodoviario-96.webp 81w, /img/brasao-rodoviario-160.webp 135w, /img/brasao-rodoviario-240.webp 203w" sizes="61px" alt="" width="135" height="160" loading="lazy" class="brasao-nitido h-14 w-auto sm:h-[4.5rem]" />
+        <img src="/img/logo-cprv.webp" alt="" width="923" height="417" loading="lazy" class="brilho-logo h-10 w-auto sm:h-14" />
+      </div>
+      <blockquote class="rodape-compromisso__frase">
+        “Nós, Policiais Militares, sob a proteção de Deus, estamos compromissados com a{' '}<span>Defesa da Vida</span>, da{' '}<span>Integridade Física</span> e da{' '}<span>Dignidade da Pessoa Humana</span>.”
+      </blockquote>
+    </figure>
+  </div>
+  <div class="mx-auto grid max-w-6xl justify-items-center gap-8 px-4 py-10 text-center sm:px-6 md:grid-cols-3 lg:px-8">
+    <div class="flex flex-col items-center gap-3 sm:flex-row sm:text-left">
+      <img src="/img/brasao-rodoviario-160.webp" srcset="/img/brasao-rodoviario-96.webp 81w, /img/brasao-rodoviario-160.webp 135w, /img/brasao-rodoviario-240.webp 203w" sizes="54px" alt="" aria-hidden="true" width="135" height="160" loading="lazy" class="brasao-nitido h-16 w-auto" />
+      <div>
+        <p class="font-neon text-lg font-bold text-pm-ouro-claro">{site.sigla}</p>
+        <p class="text-sm">{site.nome}</p>
+        <p class="text-sm">{site.instituicao}</p>
+      </div>
+    </div>
+    <div>
+      <p class="font-titulo text-white uppercase">Contato</p>
+      <p class="mt-2 text-sm">
+        <a href={`tel:${contato.telefone.replace(/\D/g, '')}`} class="hover:text-pm-ouro-claro">{contato.telefone}</a>
+      </p>
+      {contato.email && !contato.email.includes('[A DEFINIR]') && <p class="text-sm">{contato.email}</p>}
+    </div>
+    <div>
+      <p class="font-titulo text-white uppercase">Emergência</p>
+      <p class="texto-neon mt-1 font-neon text-4xl font-bold">{contato.emergencia}</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 text-center text-xs text-neutral-500">
+    © {ano} {site.instituicao}. Todos os direitos reservados.
+  </div>
+</footer>

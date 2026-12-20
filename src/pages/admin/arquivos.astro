@@ -1,0 +1,96 @@
+---
+import ContaBarra from '../../components/ContaBarra.astro';
+// Gerenciar arquivos (PDF) de uma seção: enviar vários de uma vez, trocar, excluir vários de uma vez e, para o Mestre, a Lixeira.
+// /admin/arquivos/?a=reservados = Secretaria (Boletins Internos e Boletins Internos Reservados).
+// Só administradores da área entram (guarda no servidor); a API confere de novo cada ação e registra tudo.
+// Nada é apagado de verdade: excluir manda para a Lixeira, que só o Mestre vê e restaura.
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+---
+
+<Base titulo="Gerenciar arquivos" descricao="Envio e exclusão de PDFs das seções do CPRv.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/admin-arquivos.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Gerenciar arquivos" subtitulo="Envie, troque e exclua os PDFs da sua seção." />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <ContaBarra volta="/admin/arquivos/" />
+
+    <p class="acesso-msg" data-arq-msg-geral role="alert" hidden></p>
+
+    <div data-arq-conteudo hidden>
+      <div class="arq-secoes" role="tablist" aria-label="Seção">
+        <button type="button" class="arq-secao" role="tab" data-arq-secao="boletins" aria-selected="true">Boletins Internos</button>
+        <button type="button" class="arq-secao" role="tab" data-arq-secao="reservados" aria-selected="false">Boletins Internos Reservados</button>
+      </div>
+
+      <!-- 1. Enviar -->
+      <h2 class="mt-8 font-titulo text-2xl text-white uppercase">Enviar PDFs</h2>
+      <div class="divisor-ouro mt-2"></div>
+      <p class="mt-3 text-sm text-neutral-400">
+        Escolha um ou vários PDFs de uma vez. O ano, o número e a data são lidos do nome do arquivo (ex.: <code>045-2026.pdf</code>); confira e corrija na tabela antes de enviar.
+        Só é aceito PDF (Word, imagem ou arquivo renomeado é recusado), até 50 MB cada.
+      </p>
+      <label class="arq-escolher" data-arq-solta>
+        <input type="file" accept=".pdf,application/pdf" multiple data-arq-arquivos />
+        <span><strong>Clique para escolher os PDFs</strong> ou arraste os arquivos para cá</span>
+      </label>
+      <div class="adm-tabela-rolagem" data-arq-fila-caixa hidden>
+        <table class="adm-tabela arq-fila">
+          <thead><tr><th>Arquivo</th><th>Ano</th><th>Nº</th><th>Data</th><th>Observação</th><th>Situação</th><th></th></tr></thead>
+          <tbody data-arq-fila></tbody>
+        </table>
+      </div>
+      <div class="arq-enviar" data-arq-enviar-caixa hidden>
+        <label class="arq-check"><input type="checkbox" data-arq-trocar /> Se o número já existir, <strong>trocar</strong> (o arquivo antigo vai para a Lixeira)</label>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="acesso-botao" data-arq-enviar>Enviar</button>
+          <button type="button" class="adm-acao" data-arq-limpar>Limpar lista</button>
+        </div>
+      </div>
+      <p class="acesso-msg mt-3" data-arq-msg-envio role="status" hidden></p>
+
+      <!-- 2. Publicados -->
+      <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Arquivos publicados</h2>
+      <div class="divisor-ouro mt-2"></div>
+      <p class="mt-3 text-sm text-neutral-400">Marque os que quer excluir e clique em "Excluir selecionados". Eles saem do site e vão para a Lixeira (podem ser restaurados).</p>
+      <div class="arq-filtros">
+        <label class="acesso-campo"><span>Ano</span><select data-arq-ano></select></label>
+        <label class="acesso-campo"><span>Número</span><input type="search" inputmode="numeric" placeholder="ex.: 45" autocomplete="off" data-arq-num /></label>
+      </div>
+      <div class="arq-acoes-lote">
+        <label class="arq-check"><input type="checkbox" data-arq-todos /> Selecionar todos da lista</label>
+        <button type="button" class="adm-acao adm-acao--perigo" data-arq-excluir disabled>Excluir selecionados</button>
+        <span class="text-sm text-neutral-400" data-arq-total></span>
+      </div>
+      <p class="acesso-msg mt-3" data-arq-msg-lista role="status" hidden></p>
+      <div class="adm-tabela-rolagem">
+        <table class="adm-tabela">
+          <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Nº</th><th>Data</th><th>Observação</th><th>Origem</th><th>Abrir</th></tr></thead>
+          <tbody data-arq-lista></tbody>
+        </table>
+      </div>
+
+      <!-- 3. Lixeira (só o Mestre) -->
+      <div data-arq-lixeira-caixa hidden>
+        <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Lixeira</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-sm text-neutral-400">Só você (Mestre) vê esta parte. Tudo o que foi excluído ou trocado fica aqui, com quem fez e quando. Marque e clique em "Restaurar" para voltar ao site.</p>
+        <div class="arq-acoes-lote">
+          <label class="arq-check"><input type="checkbox" data-lix-todos /> Selecionar todos</label>
+          <button type="button" class="adm-acao" data-lix-restaurar disabled>Restaurar selecionados</button>
+        </div>
+        <p class="acesso-msg mt-3" data-lix-msg role="status" hidden></p>
+        <div class="adm-tabela-rolagem">
+          <table class="adm-tabela">
+            <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Boletim</th><th>Origem</th><th>Excluído em</th><th>Por</th><th>Motivo</th><th>Abrir</th></tr></thead>
+            <tbody data-lix-lista></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

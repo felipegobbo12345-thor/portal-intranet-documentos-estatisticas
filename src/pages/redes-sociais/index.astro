@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+import { cprv, batalhoes, usuarioInsta } from '../../data/contatos';
+import HubPaginas from '../../components/HubPaginas.astro';
+
+// Perfis oficiais no Instagram (mesmos da página Contato — src/data/contatos.ts).
+// Só aceita links https:// (evita javascript:, http: etc.)
+const linkSeguro = (url?: string) => (url && url.startsWith('https://') ? url : '');
+const perfis = [
+  ...cprv.map((u) => ({ sigla: u.sigla, nome: u.nome, url: linkSeguro(u.instagram), foto: u.foto, numero: 0 })),
+  ...batalhoes.map((b) => ({ sigla: b.sigla, nome: b.nome, url: linkSeguro(b.instagram), foto: b.foto, numero: b.numero })),
+].filter((p) => p.url);
+
+// Fotos do acervo do site antigo (sem fotos de apreensão).
+const destaques = [
+  { src: '/img/redes/operacao-helicoptero.webp', alt: 'Policiais rodoviários e viaturas em operação numa ponte à beira-mar, com o helicóptero Águia sobrevoando', legenda: 'Operação com apoio do Águia' },
+  { src: '/img/redes/abordagem.webp', alt: 'Policial rodoviário ajoelhado ao lado de um carro durante fiscalização, com uma viatura Trailblazer do TOR ao fundo', legenda: 'Fiscalização de veículo' },
+  { src: '/img/redes/etilometro.webp', alt: 'Policial rodoviário aplicando o teste do etilômetro num motorista ao lado de um carro vermelho', legenda: 'Teste do etilômetro' },
+  { src: '/img/redes/motociclista.webp', alt: 'Policial rodoviário cumprimentando um motociclista em frente a uma base da Polícia Rodoviária', legenda: 'Campanha com motociclistas' },
+];
+---
+
+<Base titulo="Redes Sociais" descricao="Perfis oficiais no Instagram do CPRv, da Escola de Policiamento Rodoviário e dos seis Batalhões de Polícia Rodoviária.">
+  <TituloPagina titulo="Redes Sociais" subtitulo="Perfis oficiais do Policiamento Rodoviário no Instagram." />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="flex items-center gap-3">
+      <img src="/img/instagram.svg" alt="" aria-hidden="true" width="44" height="44" class="h-11 w-11 rounded-xl" />
+      <div>
+        <h2 class="font-titulo text-2xl text-white uppercase">Instagram oficial</h2>
+        <p class="text-sm text-neutral-400">Acompanhe as ações, operações e campanhas do Policiamento Rodoviário.</p>
+      </div>
+    </div>
+    <div class="divisor-ouro mt-3"></div>
+
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        perfis.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="cartao rede-card">
+              {p.foto && <img src={p.foto} alt="" aria-hidden="true" width="960" height="540" loading="lazy" class="rede-card__foto" />}
+              <div class="rede-card__corpo">
+                <img src="/img/instagram.svg" alt="" aria-hidden="true" width="40" height="40" class="rede-card__logo" />
+                <p class="font-titulo text-lg leading-tight text-white uppercase">{p.sigla}</p>
+                <p class="text-xs text-neutral-400">{p.nome}</p>
+                <p class="mt-2 font-semibold text-pm-ouro-claro">{usuarioInsta(p.url)}</p>
+                <span class="rede-card__seguir">Seguir no Instagram →</span>
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">O dia a dia nas rodovias</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {
+        destaques.map((f) => (
+          <li>
+            <figure class="rede-destaque">
+              <img src={f.src} alt={f.alt} width="960" height="640" loading="lazy" />
+              <figcaption>{f.legenda}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 text-sm text-neutral-400">
+      Fotos do acervo do CPRv. Veja mais na <a href="/galeria/" class="font-semibold text-pm-ouro-claro hover:underline">Galeria de fotos →</a>
+    </p>
+  </section>
+  <!-- Honrarias (medalhas), trazidas da antiga aba Institucional -->
+  <HubPaginas secao="institucional" />
+</Base>

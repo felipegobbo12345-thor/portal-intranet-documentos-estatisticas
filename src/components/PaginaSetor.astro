@@ -1,0 +1,20 @@
+---
+// Página de um setor de Documentos (Secretaria, P3...): só os cartões das seções daquele setor.
+import Base from '../layouts/Base.astro';
+import TituloPagina from './TituloPagina.astro';
+import CartoesSecoes from './CartoesSecoes.astro';
+import { setor } from '../data/documentos-secoes';
+interface Props { id: string }
+const s = setor(Astro.props.id);
+---
+
+<Base titulo={s.nome} descricao={`Documentos – ${s.nome}: ${s.descricao}`}>
+  <TituloPagina titulo={s.nome} subtitulo={s.descricao} />
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <p class="doc-voltar"><a href="/documentos/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Voltar para Documentos</a></p>
+    <h2 class="font-titulo text-2xl text-white uppercase">{s.nome}</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 max-w-3xl text-neutral-300">{s.descricao}</p>
+    <CartoesSecoes secoes={s.secoes} />
+  </section>
+</Base>

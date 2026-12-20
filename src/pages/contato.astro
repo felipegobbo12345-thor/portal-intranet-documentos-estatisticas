@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+import { cprv, batalhoes, companhiasDe, soNumeros, rota, rotaEndereco, usuarioInsta } from '../data/contatos';
+
+// Por segurança, esta página NÃO tem formulário (não há processamento no servidor público).
+---
+
+<Base titulo="Contato" descricao="Endereços, telefones e Instagram do CPRv, da Escola de Policiamento Rodoviário e dos seis Batalhões de Polícia Rodoviária.">
+  <TituloPagina titulo="Contato" subtitulo="Endereços e telefones do CPRv, da ESPRv e dos Batalhões de Polícia Rodoviária." />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <figure class="contato-capa">
+      <img src="/img/contato/base-rodoviaria.webp" alt="Base operacional da Polícia Rodoviária, com a fachada azul, o número 190 e o logotipo do Governo de São Paulo" width="1600" height="700" />
+      <figcaption>Base operacional da Polícia Rodoviária. <span>Foto: acervo do CPRv</span></figcaption>
+    </figure>
+
+    <!-- Emergência -->
+    <a href="tel:190" class="contato-emergencia">
+      <span class="contato-emergencia__num">190</span>
+      <span>
+        <span class="block font-titulo text-xl text-white uppercase">Emergência nas rodovias</span>
+        <span class="text-sm text-neutral-200">Ligação gratuita, 24 horas. Toque para ligar.</span>
+      </span>
+    </a>
+
+    <!-- CPRv -->
+    <h2 class="mt-10 font-titulo text-2xl text-white uppercase">CPRv e Escola de Policiamento Rodoviário</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="mt-6 grid gap-4 md:grid-cols-2">
+      {
+        cprv.map((u) => (
+          <li class="cartao contato-card contato-card--cprv">
+            {u.foto && (
+              <figure class="contato-card__foto">
+                <img src={u.foto} alt={u.fotoAlt} width="960" height="540" loading="lazy" />
+                {u.credito && <figcaption>{u.credito}</figcaption>}
+              </figure>
+            )}
+            <h3 class="contato-card__nome">{u.sigla} – {u.nome}</h3>
+            <p class="mt-2 text-neutral-300">{u.endereco}</p>
+            <p class="text-neutral-400">{u.cidade}</p>
+            <div class="contato-card__acoes">
+              {u.telefones.map((t) => <a class="mapa-botao-principal" href={`tel:${soNumeros(t)}`}>Ligar {t}</a>)}
+              <a class="mapa-botao" href={rota(u.lat, u.lon) || rotaEndereco(u.endereco, u.cidade)} target="_blank" rel="noopener noreferrer">Como chegar</a>
+            </div>
+            {u.instagram && (
+              <a class="contato-card__insta" href={u.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${usuarioInsta(u.instagram)} (abre em nova aba)`}>
+                <img src="/img/instagram.svg" alt="" width="28" height="28" />
+                <span>{usuarioInsta(u.instagram)}</span>
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Batalhões -->
+    <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Batalhões de Polícia Rodoviária</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="mt-6 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {
+        batalhoes.map((b) => (
+          <li class:list={['cartao contato-card', `historico-batalhao--${b.numero}`]}>
+            {b.foto && (
+              <figure class="contato-card__foto">
+                <img src={b.foto} alt={b.fotoAlt} width="960" height="540" loading="lazy" />
+                {b.credito && <figcaption>{b.credito}</figcaption>}
+              </figure>
+            )}
+            <div class="flex items-center gap-3">
+              <span class:list={['contato-card__num', `bprv-${b.numero}`]}>{b.numero}º</span>
+              <div>
+                <h3 class="contato-card__nome">{b.sigla}</h3>
+                <p class="text-sm text-neutral-400">{b.cidade}</p>
+              </div>
+            </div>
+            <p class="mt-3 text-neutral-300">{b.endereco}</p>
+            <div class="contato-card__acoes">
+              {b.telefones.map((t) => <a class="mapa-botao-principal" href={`tel:${soNumeros(t)}`}>Ligar {t}</a>)}
+              <a class="mapa-botao" href={rota(b.lat, b.lon) || rotaEndereco(b.endereco, b.cidade)} target="_blank" rel="noopener noreferrer">Como chegar</a>
+            </div>
+            {b.nota && <p class="mt-2 text-xs text-neutral-500">{b.nota}</p>}
+            {b.instagram && (
+              <a class="contato-card__insta" href={b.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${usuarioInsta(b.instagram)} (abre em nova aba)`}>
+                <img src="/img/instagram.svg" alt="" width="28" height="28" />
+                <span>{usuarioInsta(b.instagram)}</span>
+              </a>
+            )}
+
+            <details class="contato-cias">
+              <summary>Companhias ({companhiasDe(b.numero).length})</summary>
+              <ul>
+                {companhiasDe(b.numero).map((c) => (
+                  <li>
+                    <p class="font-titulo text-white uppercase">{c.nome} · {c.cidade}</p>
+                    <p class="text-xs text-neutral-400">{c.endereco}</p>
+                    <p class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                      {c.telefones.map((t) => <a href={`tel:${soNumeros(t)}`} class="font-semibold text-pm-ouro-claro">{t}</a>)}
+                      {rota(c.lat, c.lon) && <a href={rota(c.lat, c.lon)} target="_blank" rel="noopener noreferrer" class="text-neutral-300 underline">Como chegar</a>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="mt-8 text-sm text-neutral-400">
+      Precisa da base mais próxima de você? Use o <a href="/#mapa" class="font-semibold text-pm-ouro-claro underline">Mapa do CPRv</a>.
+    </p>
+  </section>
+</Base>

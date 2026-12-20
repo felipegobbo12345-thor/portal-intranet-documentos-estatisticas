@@ -1,0 +1,25 @@
+---
+// Cartões das seções de documentos (usados em Documentos, Secretaria e P3).
+import type { SecaoDocumento } from '../data/documentos-secoes';
+interface Props { secoes: SecaoDocumento[] }
+const { secoes } = Astro.props;
+const fmt = (v: number) => v.toLocaleString('pt-BR');
+---
+
+<ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    secoes.map((s) => (
+      <li>
+        <a href={s.href} class="cartao cartao--interativo doc-secao">
+          {s.restrito ? (
+            <span class="doc-secao__qtd doc-secao__qtd--restrito">🔒 <small>acesso com login</small></span>
+          ) : (
+            <span class="doc-secao__qtd">{fmt(s.qtd ?? 0)} <small>documentos</small></span>
+          )}
+          <span class="doc-secao__titulo">{s.titulo}</span>
+          <span class="doc-secao__texto">{s.texto}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

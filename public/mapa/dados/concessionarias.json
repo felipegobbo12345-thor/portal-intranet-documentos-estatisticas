@@ -1,0 +1,50 @@
+[
+ {
+  "rodovia": "SP-901",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L1",
+  "telefone": "0800 000 0000"
+ },
+ {
+  "rodovia": "SP-902",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L2",
+  "telefone": "0800 000 0000"
+ },
+ {
+  "rodovia": "SP-903",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L3",
+  "telefone": "0800 000 0000"
+ },
+ {
+  "rodovia": "SP-904",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L4",
+  "telefone": "0800 000 0000"
+ },
+ {
+  "rodovia": "SP-905",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L5",
+  "telefone": "0800 000 0000"
+ },
+ {
+  "rodovia": "SP-906",
+  "kmInicial": 0,
+  "kmFinal": 92,
+  "concessionaria": "CONCESSIONÁRIA EXEMPLO",
+  "lote": "L6",
+  "telefone": "0800 000 0000"
+ }
+]

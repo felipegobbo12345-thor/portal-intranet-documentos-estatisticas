@@ -1,0 +1,44 @@
+# build
+dist/
+.astro/
+
+# dependências
+node_modules/
+
+# logs
+npm-debug.log*
+
+# variáveis de ambiente / segredos (NUNCA versionar)
+.env
+.env.*
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# mapa de fundo do Estado de SP (~480 MB): baixado com pmtiles, vai direto para o servidor
+public/mapa/fundo/*.pmtiles
+
+# acervo copiado do site antigo (vários GB, só para consulta local; NUNCA versionar nem publicar)
+acervo-site-antigo/
+
+# arquivos gerados a partir do acervo (PDFs e fotos: vários GB; refeitos com npm run acervo)
+public/acervo/
+
+# texto extraído dos PDFs para a busca (refeito com npm run acervo:busca)
+.cache/
+
+# PDFs otimizados (OCR + compressão) gerados por npm run acervo:otimizar (vários GB)
+acervo-otimizado/
+
+# pacote pronto para a intranet (refeito com npm run pacote:intranet)
+pacote-intranet/
+pacote-intranet-*/
+
+# configuração da área restrita com a senha do banco: existe SÓ no servidor
+intranet/privado/config.php
+# Boletins Internos Reservados (CONFIDENCIAL): nunca vão para o Git
+boletins-reservados/
+
+# copia de seguranca dos PDFs enviados pelo site (vem do servidor no PUBLICAR)
+backup-envios/

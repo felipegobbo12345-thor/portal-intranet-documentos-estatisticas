@@ -1,0 +1,90 @@
+[
+ {
+  "id": "album-exemplo",
+  "titulo": "Álbum de exemplo",
+  "categoria": "fotos",
+  "ano": "2025",
+  "fotos": [
+   {
+    "g": "/img/historico/rodovia-castelo-branco.webp",
+    "p": "/img/historico/rodovia-castelo-branco.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 1"
+   },
+   {
+    "g": "/img/historico/rodovia-imigrantes.webp",
+    "p": "/img/historico/rodovia-imigrantes.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 2"
+   },
+   {
+    "g": "/img/historico/via-anchieta-serra.webp",
+    "p": "/img/historico/via-anchieta-serra.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 3"
+   },
+   {
+    "g": "/img/historico/viatura-190-rodovia.webp",
+    "p": "/img/historico/viatura-190-rodovia.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 4"
+   }
+  ]
+ },
+ {
+  "id": "calendario-exemplo",
+  "titulo": "Calendário de exemplo",
+  "categoria": "calendarios",
+  "ano": "2024",
+  "fotos": [
+   {
+    "g": "/img/historico/rodovia-castelo-branco.webp",
+    "p": "/img/historico/rodovia-castelo-branco.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 1"
+   },
+   {
+    "g": "/img/historico/rodovia-imigrantes.webp",
+    "p": "/img/historico/rodovia-imigrantes.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 2"
+   },
+   {
+    "g": "/img/historico/via-anchieta-serra.webp",
+    "p": "/img/historico/via-anchieta-serra.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 3"
+   },
+   {
+    "g": "/img/historico/viatura-190-rodovia.webp",
+    "p": "/img/historico/viatura-190-rodovia.webp",
+    "w": 1200,
+    "h": 741,
+    "pw": 480,
+    "ph": 296,
+    "legenda": "Imagem ilustrativa 4"
+   }
+  ]
+ }
+]

@@ -1,0 +1,158 @@
+{
+ "1º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "901",
+     "nome": "Rodovia Exemplo 1",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Serra Azul"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "901",
+     "nome": "Rodovia Exemplo 1",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Rio Claro do Sul"
+    }
+   ]
+  }
+ },
+ "2º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "902",
+     "nome": "Rodovia Exemplo 2",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Monte Alegre"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "902",
+     "nome": "Rodovia Exemplo 2",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Boa Vista"
+    }
+   ]
+  }
+ },
+ "3º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "903",
+     "nome": "Rodovia Exemplo 3",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Lagoa Seca"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "903",
+     "nome": "Rodovia Exemplo 3",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Santa Luz"
+    }
+   ]
+  }
+ },
+ "4º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "904",
+     "nome": "Rodovia Exemplo 4",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Pedra Branca"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "904",
+     "nome": "Rodovia Exemplo 4",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Nova Esperança"
+    }
+   ]
+  }
+ },
+ "5º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "905",
+     "nome": "Rodovia Exemplo 5",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Porto Real"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "905",
+     "nome": "Rodovia Exemplo 5",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Bela Vista"
+    }
+   ]
+  }
+ },
+ "6º BPRv": {
+  "1ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "906",
+     "nome": "Rodovia Exemplo 6",
+     "kmInicial": 0,
+     "kmFinal": 46,
+     "municipio": "Vila Aurora"
+    }
+   ]
+  },
+  "2ª Cia": {
+   "1º Pel": [
+    {
+     "prefixo": "SP",
+     "codigo": "906",
+     "nome": "Rodovia Exemplo 6",
+     "kmInicial": 46.001,
+     "kmFinal": 92,
+     "municipio": "Campo Verde"
+    }
+   ]
+  }
+ }
+}

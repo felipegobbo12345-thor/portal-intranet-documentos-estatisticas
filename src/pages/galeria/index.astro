@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+import { albuns } from '../../data/acervo';
+
+const grupos = [
+  { id: 'calendarios', titulo: 'Calendários do CPRv', texto: 'Capas e páginas dos calendários históricos do Policiamento Rodoviário.' },
+  { id: 'fotos', titulo: 'Fotos de eventos e atividades', texto: 'Fotos publicadas no site anterior, organizadas por ano.' },
+].map((g) => ({ ...g, albuns: albuns.filter((a) => a.categoria === g.id).sort((a, b) => (b.ano || '0').localeCompare(a.ano || '0') || a.titulo.localeCompare(b.titulo)) }));
+---
+
+<Base titulo="Galeria de fotos" descricao="Calendários históricos e fotos do Comando de Policiamento Rodoviário.">
+  <TituloPagina titulo="Galeria de fotos do CPRv" />
+  {
+    grupos.map((g) => (
+      <section class="mx-auto max-w-7xl px-4 pt-12 last:pb-14 sm:px-6 lg:px-8">
+        <h2 class="font-titulo text-2xl text-white uppercase">{g.titulo}</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-neutral-400">{g.texto}</p>
+        <ul class="gal-albuns">
+          {g.albuns.map((a) => (
+            <li>
+              <a href={`/galeria/${a.id}/`} class="cartao cartao--interativo gal-album">
+                <img src={a.fotos[0].p} alt="" width={a.fotos[0].pw} height={a.fotos[0].ph} loading="lazy" decoding="async" class="gal-album__capa" />
+                <span class="gal-album__texto">
+                  <span class="gal-album__titulo">{a.titulo}</span>
+                  <span class="gal-album__qtd">{a.fotos.length} {a.fotos.length === 1 ? 'foto' : 'fotos'}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

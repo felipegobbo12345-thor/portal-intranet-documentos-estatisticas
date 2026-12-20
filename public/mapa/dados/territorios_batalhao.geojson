@@ -1,0 +1,243 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -49.4,
+       -23.2
+      ],
+      [
+       -48.6,
+       -23.2
+      ],
+      [
+       -48.6,
+       -22.5
+      ],
+      [
+       -49.4,
+       -22.5
+      ],
+      [
+       -49.4,
+       -23.2
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -48.6,
+       -23.2
+      ],
+      [
+       -47.800000000000004,
+       -23.2
+      ],
+      [
+       -47.800000000000004,
+       -22.5
+      ],
+      [
+       -48.6,
+       -22.5
+      ],
+      [
+       -48.6,
+       -23.2
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 2
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -47.8,
+       -23.2
+      ],
+      [
+       -47,
+       -23.2
+      ],
+      [
+       -47,
+       -22.5
+      ],
+      [
+       -47.8,
+       -22.5
+      ],
+      [
+       -47.8,
+       -23.2
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 3
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -49.4,
+       -22.5
+      ],
+      [
+       -48.6,
+       -22.5
+      ],
+      [
+       -48.6,
+       -21.8
+      ],
+      [
+       -49.4,
+       -21.8
+      ],
+      [
+       -49.4,
+       -22.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 4
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -48.6,
+       -22.5
+      ],
+      [
+       -47.800000000000004,
+       -22.5
+      ],
+      [
+       -47.800000000000004,
+       -21.8
+      ],
+      [
+       -48.6,
+       -21.8
+      ],
+      [
+       -48.6,
+       -22.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 5
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -47.8,
+       -22.5
+      ],
+      [
+       -47,
+       -22.5
+      ],
+      [
+       -47,
+       -21.8
+      ],
+      [
+       -47.8,
+       -21.8
+      ],
+      [
+       -47.8,
+       -22.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "batalhao",
+    "bprv": 6
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -47,
+       -22
+      ],
+      [
+       -46.9,
+       -22
+      ],
+      [
+       -46.9,
+       -21.9
+      ],
+      [
+       -47,
+       -21.9
+      ],
+      [
+       -47,
+       -22
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipo": "sem_batalhao",
+    "municipio": "Cidade Exemplo"
+   }
+  }
+ ]
+}

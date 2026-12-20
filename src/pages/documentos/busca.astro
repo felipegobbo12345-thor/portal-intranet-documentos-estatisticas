@@ -1,0 +1,103 @@
+---
+// Busca por palavra-chave DENTRO dos documentos + filtros. Roda toda no navegador (/js/busca.js),
+// lendo o índice estático gerado por "npm run acervo:busca" em /acervo/busca/.
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+import { documentos, boletinsPorAno } from '../../data/acervo';
+
+const grupos = [
+  ['boletins', 'Boletins Internos'],
+  ['normas', 'Normas internas do CPRv'],
+  ['legislacao', 'Legislação de trânsito'],
+  ['academicos', 'Trabalhos acadêmicos'],
+];
+const orgaos = [...new Set(['CPRv', ...documentos.map((d) => d.orgao).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'pt'));
+const anos = [...new Set([...Object.keys(boletinsPorAno), ...documentos.map((d) => d.ano).filter(Boolean)])].sort();
+const primeiro = Number(anos[0]), ultimo = Number(anos[anos.length - 1]);
+const decadas: number[] = [];
+for (let d = Math.floor(ultimo / 10) * 10; d >= Math.floor(primeiro / 10) * 10; d -= 10) decadas.push(d);
+const sugestoes = ['película', 'radar', 'embriaguez', 'escolta', 'excesso de peso', 'motocicleta', 'produtos perigosos', 'promoção', 'elogio', 'férias'];
+---
+
+<Base titulo="Buscar nos documentos" descricao="Busca por palavra-chave dentro dos boletins, normas, legislação e trabalhos do acervo do CPRv.">
+  <TituloPagina titulo="Buscar nos documentos" subtitulo="Encontre os documentos que citam uma palavra ou assunto." />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <p class="doc-voltar"><a href="/documentos/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Voltar para Documentos</a></p>
+
+    <form class="busca-form" action="/documentos/busca/" method="get" role="search" data-busca-form>
+      <label class="busca-form__q">
+        <span class="busca-form__rotulo">Palavra-chave</span>
+        <input type="search" name="q" placeholder="Ex.: película, escolta, excesso de peso…" autocomplete="off" data-busca-q />
+      </label>
+      <label>
+        <span class="busca-form__rotulo">Onde procurar</span>
+        <select name="grupo" data-busca-grupo>
+          <option value="">Todo o acervo</option>
+          {grupos.map(([v, r]) => <option value={v}>{r}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="busca-form__rotulo">Órgão</span>
+        <select name="orgao" data-busca-orgao>
+          <option value="">Todos os órgãos</option>
+          {orgaos.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="busca-form__rotulo">Período</span>
+        <select data-busca-periodo>
+          <option value="">Qualquer ano</option>
+          <option value={`${ultimo}-${ultimo}`}>Este ano ({ultimo})</option>
+          <option value={`${ultimo - 1}-${ultimo}`}>Últimos 2 anos</option>
+          <option value={`${ultimo - 4}-${ultimo}`}>Últimos 5 anos</option>
+          <option value={`${ultimo - 9}-${ultimo}`}>Últimos 10 anos</option>
+          {decadas.map((d) => <option value={`${d}-${d + 9}`}>Anos {d} ({d}–{d + 9})</option>)}
+          <option value="outro">Digitar os anos…</option>
+        </select>
+      </label>
+      <fieldset class="busca-form__anos">
+        <legend class="busca-form__rotulo">Ano de / até</legend>
+        <input type="number" name="de" inputmode="numeric" min={primeiro} max={ultimo} placeholder={String(primeiro)} aria-label="Ano inicial" data-busca-de />
+        <span aria-hidden="true">a</span>
+        <input type="number" name="ate" inputmode="numeric" min={primeiro} max={ultimo} placeholder={String(ultimo)} aria-label="Ano final" data-busca-ate />
+      </fieldset>
+      <div class="busca-form__ordem" role="group" aria-label="Ordem dos resultados">
+        <span class="busca-form__rotulo">Ordem</span>
+        <input type="hidden" name="ordem" value="" data-busca-ordem />
+        <div class="busca-form__alternar">
+          <button type="button" data-ordem="" aria-pressed="true">↓ Mais recentes</button>
+          <button type="button" data-ordem="antigos" aria-pressed="false">↑ Mais antigos</button>
+        </div>
+      </div>
+      <div class="busca-form__botoes">
+        <button type="submit" class="busca-form__buscar">Buscar</button>
+        <a href="/documentos/busca/" class="busca-form__limpar">Limpar</a>
+      </div>
+    </form>
+
+    <p class="busca-sugestoes">
+      Sugestões:
+      {sugestoes.map((s) => <a href={`/documentos/busca/?q=${encodeURIComponent(s)}`}>{s}</a>)}
+    </p>
+
+    <div class="busca-ajuda">
+      <p>
+        A busca procura a palavra <strong>no texto de dentro dos PDFs</strong> e também no número e no assunto. Acentos e
+        maiúsculas não fazem diferença, e o começo da palavra já basta (<em>pelic</em> encontra <em>película</em> e <em>películas</em>).
+        Com mais de uma palavra, aparecem só os documentos que citam <strong>todas</strong> elas.
+      </p>
+      <p>Documentos digitalizados como imagem (sem texto) só são encontrados pelo número e pelo assunto.</p>
+    </div>
+
+    <div aria-live="polite">
+      <p class="busca-status" data-busca-status>Digite uma palavra-chave ou escolha um filtro e clique em Buscar.</p>
+      <ul class="doc-lista busca-resultados" data-busca-lista></ul>
+      <p class="mt-6 text-center"><button type="button" class="busca-mais" data-busca-mais hidden>Mostrar mais</button></p>
+    </div>
+    <noscript><p class="doc-vazio">A busca precisa do JavaScript ativado no navegador.</p></noscript>
+  </section>
+
+  <script is:inline src="/js/busca-indice.js" defer></script>
+  <script is:inline src="/js/busca.js" defer></script>
+</Base>

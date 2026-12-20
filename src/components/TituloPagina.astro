@@ -1,0 +1,12 @@
+---
+// Título das páginas internas. A faixa visual foi retirada a pedido do CPRv (o cabeçalho e o menu
+// já mostram a página); o título continua no código, invisível, para leitores de tela e buscadores.
+interface Props {
+  titulo: string;
+  subtitulo?: string;
+  foto?: string;
+}
+const { titulo, subtitulo } = Astro.props;
+---
+
+<h1 class="sr-only">{titulo}{subtitulo ? ` — ${subtitulo}` : ''}</h1>

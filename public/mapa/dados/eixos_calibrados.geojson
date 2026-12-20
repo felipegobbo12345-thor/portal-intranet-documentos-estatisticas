@@ -1,0 +1,233 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -49.35,
+      -23.099999999999998
+     ],
+     [
+      -48.95,
+      -22.900000000000002
+     ],
+     [
+      -48.65,
+      -22.6
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-901",
+    "nome": "Rodovia Exemplo 1",
+    "municipio": "Serra Azul",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      91970.28067419451
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -48.550000000000004,
+      -23.099999999999998
+     ],
+     [
+      -48.150000000000006,
+      -22.900000000000002
+     ],
+     [
+      -47.849999999999994,
+      -22.6
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-902",
+    "nome": "Rodovia Exemplo 2",
+    "municipio": "Monte Alegre",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      91970.280674195
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -47.75,
+      -23.099999999999998
+     ],
+     [
+      -47.35,
+      -22.900000000000002
+     ],
+     [
+      -47.05,
+      -22.6
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-903",
+    "nome": "Rodovia Exemplo 3",
+    "municipio": "Lagoa Seca",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      91970.28067419451
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -49.35,
+      -22.4
+     ],
+     [
+      -48.95,
+      -22.2
+     ],
+     [
+      -48.65,
+      -21.900000000000002
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-904",
+    "nome": "Rodovia Exemplo 4",
+    "municipio": "Pedra Branca",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      92259.70522023745
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -48.550000000000004,
+      -22.4
+     ],
+     [
+      -48.150000000000006,
+      -22.2
+     ],
+     [
+      -47.849999999999994,
+      -21.900000000000002
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-905",
+    "nome": "Rodovia Exemplo 5",
+    "municipio": "Porto Real",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      92259.70522023794
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -47.75,
+      -22.4
+     ],
+     [
+      -47.35,
+      -22.2
+     ],
+     [
+      -47.05,
+      -21.900000000000002
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-906",
+    "nome": "Rodovia Exemplo 6",
+    "municipio": "Vila Aurora",
+    "km_ini": 0,
+    "km_fim": 92,
+    "origem_tracado": "ficticio",
+    "marcos": [
+     [
+      0,
+      0
+     ],
+     [
+      92,
+      92259.70522023745
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+import ConteudoAntigo from '../../components/ConteudoAntigo.astro';
+import { paginasDa, secoes, tituloBonito, type PaginaAntiga } from '../../data/paginas-antigas';
+
+export function getStaticPaths() {
+  return paginasDa('institucional').map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: PaginaAntiga };
+const titulo = tituloBonito(p.titulo);
+---
+
+<Base titulo={titulo} descricao={p.resumo || secoes.institucional.descricao}>
+  <TituloPagina titulo={titulo} />
+  <ConteudoAntigo titulo={titulo} html={p.html} capa={p.capa} rotulo={`Redes Sociais · ${p.grupo}`} voltar={{ href: secoes.institucional.href, rotulo: 'Redes Sociais' }} />
+</Base>

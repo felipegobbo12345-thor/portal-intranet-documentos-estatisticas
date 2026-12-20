@@ -1,0 +1,182 @@
+---
+// Gerenciar P3 (/admin/p3/?a=estatisticas): o administrador da P3 cuida da própria seção, sem passar pelo administrador do site.
+//   - Estatísticas: sobe a planilha Excel do dia e os números SOMAM ao que já existe (trocar/excluir tira da soma).
+//   - Normas internas, Legislação de trânsito e Trabalhos acadêmicos: envia, troca e exclui PDFs.
+// Só administradores da P3 entram (guarda no servidor); a API confere de novo cada ação e registra tudo.
+// Nada é apagado de verdade: o que é excluído vai para a Lixeira, que só o Mestre vê e restaura.
+import ContaBarra from '../../components/ContaBarra.astro';
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+---
+
+<Base titulo="Gerenciar P3" descricao="Lançamento das estatísticas e envio de PDFs da P3.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/planilha-xlsx.js" defer></script>
+    <script is:inline src="/js/admin-p3.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Gerenciar P3" subtitulo="Lance as estatísticas do dia e cuide dos PDFs da P3." />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <ContaBarra volta="/admin/p3/" />
+
+    <p class="acesso-msg" data-p3-msg-geral role="alert" hidden></p>
+
+    <div data-p3-conteudo hidden>
+      <div class="arq-secoes" role="tablist" aria-label="Seção">
+        <button type="button" class="arq-secao" role="tab" data-p3-aba="est" aria-selected="true">Estatísticas</button>
+        <button type="button" class="arq-secao" role="tab" data-p3-aba="normas" aria-selected="false">Normas internas</button>
+        <button type="button" class="arq-secao" role="tab" data-p3-aba="legislacao" aria-selected="false">Legislação de trânsito</button>
+        <button type="button" class="arq-secao" role="tab" data-p3-aba="trabalhos" aria-selected="false">Trabalhos acadêmicos</button>
+      </div>
+
+      <!-- ================= Estatísticas ================= -->
+      <div data-p3-painel="est">
+        <h2 class="mt-8 font-titulo text-2xl text-white uppercase">Lançar a planilha do dia</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-sm text-neutral-400">
+          Escolha a planilha do Excel (.xlsx) com os números <strong>de um dia</strong>. Antes de somar aparece uma prévia: confira.
+          Os números <strong>somam</strong> ao que já está nas Estatísticas. Se errar, troque ou exclua a planilha: os números dela saem da soma.
+        </p>
+        <div class="est-envio">
+          <label class="acesso-campo"><span>Data do movimento</span><input type="date" data-est-data required /></label>
+          <button type="button" class="adm-acao" data-est-modelo>Baixar planilha modelo</button>
+        </div>
+        <label class="arq-escolher" data-est-solta>
+          <input type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" data-est-arquivo />
+          <span><strong>Clique para escolher a planilha</strong> ou arraste o arquivo para cá</span>
+        </label>
+        <div class="est-previa" data-est-previa hidden>
+          <h3 class="est-previa__titulo" data-est-previa-titulo></h3>
+          <ul class="est-avisos est-avisos--erro" data-est-erros hidden></ul>
+          <ul class="est-avisos" data-est-avisos hidden></ul>
+          <div class="adm-tabela-rolagem">
+            <table class="adm-tabela est-tabela">
+              <thead data-est-previa-cab></thead>
+              <tbody data-est-previa-corpo></tbody>
+            </table>
+          </div>
+          <div class="arq-enviar">
+            <label class="arq-check"><input type="checkbox" data-est-trocar /> Se esse dia já foi lançado, <strong>trocar</strong> (a planilha anterior sai da soma e vai para a Lixeira)</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="acesso-botao" data-est-enviar>Somar às estatísticas</button>
+              <button type="button" class="adm-acao" data-est-cancelar>Cancelar</button>
+            </div>
+          </div>
+        </div>
+        <p class="acesso-msg mt-3" data-est-msg role="status" hidden></p>
+
+        <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Planilhas lançadas</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-sm text-neutral-400">Cada linha é um dia lançado. Marque e clique em "Excluir selecionadas": os números delas saem da soma na hora (vão para a Lixeira).</p>
+        <div class="arq-filtros">
+          <label class="acesso-campo"><span>Ano</span><select data-est-ano></select></label>
+        </div>
+        <div class="arq-acoes-lote">
+          <label class="arq-check"><input type="checkbox" data-est-todos /> Selecionar todas da lista</label>
+          <button type="button" class="adm-acao adm-acao--perigo" data-est-excluir disabled>Excluir selecionadas</button>
+          <span class="text-sm text-neutral-400" data-est-total></span>
+        </div>
+        <p class="acesso-msg mt-3" data-est-msg-lista role="status" hidden></p>
+        <div class="adm-tabela-rolagem">
+          <table class="adm-tabela">
+            <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Dia</th><th>Resumo</th><th>Enviada por</th><th>Em</th><th>Ações</th></tr></thead>
+            <tbody data-est-lista></tbody>
+          </table>
+        </div>
+        <div class="est-detalhe" data-est-detalhe hidden>
+          <h3 class="est-previa__titulo" data-est-detalhe-titulo></h3>
+          <div class="adm-tabela-rolagem">
+            <table class="adm-tabela est-tabela">
+              <thead data-est-detalhe-cab></thead>
+              <tbody data-est-detalhe-corpo></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div data-est-lixeira-caixa hidden>
+          <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Lixeira das planilhas</h2>
+          <div class="divisor-ouro mt-2"></div>
+          <p class="mt-3 text-sm text-neutral-400">Só você (Mestre) vê esta parte. Restaurar faz a planilha voltar a somar (desde que o mesmo dia não tenha outra ativa).</p>
+          <div class="arq-acoes-lote">
+            <label class="arq-check"><input type="checkbox" data-est-lix-todos /> Selecionar todas</label>
+            <button type="button" class="adm-acao" data-est-lix-restaurar disabled>Restaurar selecionadas</button>
+          </div>
+          <p class="acesso-msg mt-3" data-est-lix-msg role="status" hidden></p>
+          <div class="adm-tabela-rolagem">
+            <table class="adm-tabela">
+              <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Dia</th><th>Enviada por</th><th>Excluída em</th><th>Por</th><th>Motivo</th><th>Planilha</th></tr></thead>
+              <tbody data-est-lix></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PDFs (Normas, Legislação, Trabalhos) ================= -->
+      <div data-p3-painel="doc" hidden>
+        <h2 class="mt-8 font-titulo text-2xl text-white uppercase">Enviar PDFs</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-sm text-neutral-400">
+          Escolha um ou vários PDFs. Preencha o tipo, o número (se tiver), o ano e o título de cada um na tabela antes de enviar.
+          Só é aceito PDF (Word, imagem ou arquivo renomeado é recusado), até 50 MB cada.
+        </p>
+        <label class="arq-escolher" data-doc-solta>
+          <input type="file" accept=".pdf,application/pdf" multiple data-doc-arquivos />
+          <span><strong>Clique para escolher os PDFs</strong> ou arraste os arquivos para cá</span>
+        </label>
+        <div class="adm-tabela-rolagem" data-doc-fila-caixa hidden>
+          <table class="adm-tabela arq-fila">
+            <thead data-doc-fila-cab></thead>
+            <tbody data-doc-fila></tbody>
+          </table>
+        </div>
+        <div class="arq-enviar" data-doc-enviar-caixa hidden>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="acesso-botao" data-doc-enviar>Enviar</button>
+            <button type="button" class="adm-acao" data-doc-limpar>Limpar lista</button>
+          </div>
+        </div>
+        <p class="acesso-msg mt-3" data-doc-msg-envio role="status" hidden></p>
+
+        <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Documentos publicados</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-3 text-sm text-neutral-400">"Trocar" envia um PDF novo no lugar de um publicado. Para excluir, marque e clique em "Excluir selecionados" (vão para a Lixeira).</p>
+        <div class="arq-filtros">
+          <label class="acesso-campo"><span>Procurar</span><input type="search" placeholder="número, título ou autor" autocomplete="off" data-doc-filtro-txt /></label>
+          <label class="acesso-campo"><span>Ano</span><select data-doc-filtro-ano></select></label>
+        </div>
+        <div class="arq-acoes-lote">
+          <label class="arq-check"><input type="checkbox" data-doc-todos /> Selecionar todos da lista</label>
+          <button type="button" class="adm-acao adm-acao--perigo" data-doc-excluir disabled>Excluir selecionados</button>
+          <span class="text-sm text-neutral-400" data-doc-total></span>
+        </div>
+        <p class="acesso-msg mt-3" data-doc-msg-lista role="status" hidden></p>
+        <input type="file" accept=".pdf,application/pdf" data-doc-troca-arq hidden />
+        <div class="adm-tabela-rolagem">
+          <table class="adm-tabela">
+            <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Documento</th><th>Ano</th><th>Origem</th><th>Ações</th></tr></thead>
+            <tbody data-doc-lista></tbody>
+          </table>
+        </div>
+
+        <div data-doc-lixeira-caixa hidden>
+          <h2 class="mt-12 font-titulo text-2xl text-white uppercase">Lixeira</h2>
+          <div class="divisor-ouro mt-2"></div>
+          <p class="mt-3 text-sm text-neutral-400">Só você (Mestre) vê esta parte. Marque e clique em "Restaurar" para voltar ao site.</p>
+          <div class="arq-acoes-lote">
+            <label class="arq-check"><input type="checkbox" data-doc-lix-todos /> Selecionar todos</label>
+            <button type="button" class="adm-acao" data-doc-lix-restaurar disabled>Restaurar selecionados</button>
+          </div>
+          <p class="acesso-msg mt-3" data-doc-lix-msg role="status" hidden></p>
+          <div class="adm-tabela-rolagem">
+            <table class="adm-tabela">
+              <thead><tr><th><span class="sr-only">Selecionar</span></th><th>Documento</th><th>Origem</th><th>Excluído em</th><th>Por</th><th>Motivo</th><th>Abrir</th></tr></thead>
+              <tbody data-doc-lix></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

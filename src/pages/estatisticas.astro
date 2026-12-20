@@ -1,0 +1,116 @@
+---
+import ContaBarra from '../components/ContaBarra.astro';
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+
+// Área restrita. Os NÚMEROS não ficam nesta página: public/js/estatisticas-dados.js pede à API
+// (/api/estatisticas, em servidor-estatisticas/) só o que a pessoa conectada pode ver — batalhões, indicadores
+// e anos escolhidos pelo administrador — e monta os cartões e gráficos com textContent. Depois carrega
+// estatisticas.js (animações e comparativo) e estatisticas-exportar.js (PDF/Excel), que funcionam como antes.
+// Fonte dos números: servidor-estatisticas/dados/estatisticas.json.
+// Gráficos: classes de largura estat-w-N (0 a 100), sem estilo inline (CSP).
+---
+
+<Base titulo="Estatísticas" descricao="Estatísticas do Comando de Policiamento Rodoviário (acesso restrito).">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/estatisticas-dados.js" defer></script>
+  </Fragment>
+
+  <TituloPagina titulo="Estatísticas" subtitulo="Ocorrências criminais nas rodovias estaduais paulistas." />
+
+  <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+    <!-- Área restrita: o Nginx só entrega esta página a quem entrou com usuário e senha (servidor-estatisticas/) -->
+    <p class="doc-voltar"><a href="/documentos/p3/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Voltar para P3</a></p>
+    <ContaBarra volta="/estatisticas/" />
+    <p class="acesso-msg" data-estat-carregando role="status">Carregando as estatísticas…</p>
+    <div data-estat-conteudo hidden>
+      <p class="font-titulo text-sm tracking-widest text-pm-ouro uppercase">Balanço anual · <span data-estat-periodo></span></p>
+      <h2 class="mt-1 font-titulo text-3xl text-white uppercase">Estatísticas do CPRv</h2>
+      <div class="divisor-ouro mt-2"></div>
+      <p class="estat-permitido" data-estat-permitido hidden></p>
+      <p class="mt-4 max-w-4xl text-neutral-300">
+        <span data-estat-intro></span> Dados consolidados até <span data-estat-atualizado></span>.
+      </p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div class="estat-anos-filtro" role="group" aria-label="Anos exibidos nos gráficos (clique para marcar ou desmarcar)" data-estat-filtro-anos>
+          <span class="estat-anos-filtro__dica" data-estat-filtro-dica hidden>Clique nos anos para escolher quais aparecem</span>
+        </div>
+        <ul class="estat-legenda" aria-label="Legenda das variações">
+          <li><span class="estat-var estat-var--desejavel">desejável</span> mais apreensões e prisões, menos crimes</li>
+          <li><span class="estat-var estat-var--estavel">estável</span> sem variação</li>
+          <li><span class="estat-var estat-var--indesejavel">indesejável</span> menos apreensões e prisões, mais crimes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div data-estat-grupos></div>
+
+  <!-- Comparativo por batalhão (interativo) -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 pb-14 sm:px-6 lg:px-8" data-estat-comparativo hidden>
+    <h2 class="font-titulo text-2xl text-white uppercase">Comparativo por batalhão e relatórios</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 text-neutral-300">
+      Marque <strong class="text-white">indicadores</strong>, <strong class="text-white">anos</strong> e <strong class="text-white">batalhões</strong> (um, vários ou todos)
+      para comparar os Batalhões de Polícia Rodoviária.
+      Depois, baixe a seleção em <strong class="text-white">PDF</strong> (apresentação com gráficos) ou em <strong class="text-white">Excel</strong>.
+    </p>
+
+    <div class="cartao mt-6 p-4 sm:p-6">
+      <div class="estat-controles" data-estat-controles hidden>
+        <div>
+          <div class="estat-controles__cabeca">
+            <p class="estat-controles__rotulo">Indicadores</p>
+            <button type="button" class="estat-link" data-estat-todos="ind">Marcar todos</button>
+            <button type="button" class="estat-link" data-estat-limpar="ind">Limpar</button>
+          </div>
+          <div class="estat-controles__grupo" role="group" aria-label="Indicadores (seleção múltipla)" data-estat-chips-ind></div>
+        </div>
+        <div>
+          <div class="estat-controles__cabeca">
+            <p class="estat-controles__rotulo">Anos</p>
+            <button type="button" class="estat-link" data-estat-todos="ano">Marcar todos</button>
+            <button type="button" class="estat-link" data-estat-limpar="ano">Limpar</button>
+          </div>
+          <div class="estat-controles__grupo estat-controles__anos" role="group" aria-label="Anos (seleção múltipla)" data-estat-chips-ano></div>
+        </div>
+        <div>
+          <div class="estat-controles__cabeca">
+            <p class="estat-controles__rotulo">Batalhões</p>
+            <button type="button" class="estat-link" data-estat-todos="bprv">Marcar todos</button>
+            <button type="button" class="estat-link" data-estat-limpar="bprv">Limpar</button>
+          </div>
+          <div class="estat-controles__grupo estat-controles__bprv" role="group" aria-label="Batalhões (seleção múltipla)" data-estat-chips-bprv></div>
+        </div>
+        <div class="estat-exportar">
+          <p class="estat-exportar__resumo" data-estat-resumo aria-live="polite"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="mapa-botao-principal estat-exportar__btn" data-estat-exportar="pdf">Baixar PDF</button>
+            <button type="button" class="mapa-botao estat-exportar__btn" data-estat-exportar="xlsx">Baixar Excel</button>
+          </div>
+          <p class="estat-exportar__aviso" data-estat-aviso role="status"></p>
+        </div>
+      </div>
+      <p class="estat-vazio" data-estat-vazio hidden>Marque pelo menos um indicador, um ano e um batalhão para ver o comparativo.</p>
+      <div aria-live="polite" data-estat-paineis></div>
+    </div>
+
+    <p class="mt-6 text-sm text-neutral-500">
+      Fonte: Comando de Policiamento Rodoviário – Acompanhamento de Ocorrências Criminais (anos completos, de 1º de janeiro a 31
+      de dezembro). Atualizado em <span data-estat-atualizado></span>.
+    </p>
+  </section>
+
+  <!-- Modelos (não aparecem): garantem que as classes usadas pelo script existam no CSS gerado -->
+  <template data-estat-classes>
+    <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+      <h2 class="font-titulo text-2xl text-white uppercase"></h2><div class="divisor-ouro mt-2"></div>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></ul>
+      <p class="font-titulo text-5xl leading-none text-white"></p><p class="mt-1 text-sm text-neutral-400"></p>
+      <div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="font-titulo text-xl text-pm-ouro-claro uppercase"></h3><p class="text-sm text-neutral-400"></p></div>
+      <ul class="estat-bprv mt-4"></ul><span class="sr-only"></span>
+    </section>
+  </template>
+</Base>

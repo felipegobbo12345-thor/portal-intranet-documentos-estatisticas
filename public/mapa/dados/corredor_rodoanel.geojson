@@ -1,0 +1,40 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -48,
+       -22.5
+      ],
+      [
+       -47.9,
+       -22.5
+      ],
+      [
+       -47.9,
+       -22.4
+      ],
+      [
+       -48,
+       -22.4
+      ],
+      [
+       -48,
+       -22.5
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "rodovia": "SP-999",
+    "bprv": 6,
+    "meiaLarguraMetros": 500
+   }
+  }
+ ]
+}

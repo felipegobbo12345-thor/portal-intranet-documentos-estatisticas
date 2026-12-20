@@ -1,0 +1,36 @@
+---
+// Login da área restrita (Estatísticas). Quem confere usuário e senha é a API (servidor-estatisticas/).
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+---
+
+<Base titulo="Entrar" descricao="Acesso às áreas restritas do CPRv.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/entrar.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Área restrita" subtitulo="As estatísticas do CPRv são de acesso restrito a pessoas cadastradas." />
+
+  <section class="mx-auto max-w-md px-4 py-12">
+    <form class="acesso-cartao" data-entrar novalidate>
+      <h2 class="font-titulo text-xl text-white uppercase">Entrar</h2>
+      <p class="acesso-area" data-entrar-area>Área: Estatísticas (P3)</p>
+      <label class="acesso-campo">
+        <span>Usuário</span>
+        <input name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required />
+      </label>
+      <label class="acesso-campo">
+        <span>Senha</span>
+        <input name="senha" type="password" autocomplete="current-password" maxlength="128" required />
+      </label>
+      <p class="acesso-msg" data-msg role="alert" hidden></p>
+      <button type="submit" class="acesso-botao">Entrar</button>
+      <div class="acesso-links">
+        <a href="/solicitar-acesso/">Solicitar acesso</a>
+        <span data-entrar-esqueceu>Esqueceu a senha? Procure o administrador da sua área.</span>
+      </div>
+    </form>
+    <noscript><p class="doc-vazio">O acesso precisa do JavaScript ativado no navegador.</p></noscript>
+  </section>
+</Base>

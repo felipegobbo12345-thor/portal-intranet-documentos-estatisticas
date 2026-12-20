@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+import CartoesSecoes from '../../components/CartoesSecoes.astro';
+import { setores } from '../../data/documentos-secoes';
+---
+
+<Base titulo="Documentos" descricao="Boletins Internos, normas internas, legislação de trânsito e trabalhos acadêmicos do CPRv.">
+  <TituloPagina titulo="Documentos do CPRv" subtitulo="Acervo de boletins, normas e legislação." />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Documentos do CPRv</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 max-w-3xl text-neutral-300">Acervo reunido a partir do site anterior do CPRv, organizado por tipo, ano e número. Uso interno: os documentos abrem em PDF.</p>
+
+    <form class="doc-busca-hub" action="/documentos/busca/" method="get" role="search">
+      <label>
+        <span class="text-sm font-semibold text-white">Buscar dentro dos documentos</span>
+        <input type="search" name="q" placeholder="Palavra-chave: película, escolta, excesso de peso…" autocomplete="off" required />
+      </label>
+      <label class="sm:max-w-56">
+        <span class="text-sm text-neutral-400">Onde</span>
+        <select name="grupo">
+          <option value="">Todo o acervo</option>
+          <option value="boletins">Boletins Internos</option>
+          <option value="normas">Normas internas</option>
+          <option value="legislacao">Legislação</option>
+          <option value="academicos">Trabalhos acadêmicos</option>
+        </select>
+      </label>
+      <button type="submit">Buscar</button>
+      <a href="/documentos/busca/" class="doc-busca-hub__avancada" title="Filtrar por órgão, período (ano) e ordem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+        Busca avançada
+      </a>
+    </form>
+    <p class="mt-2 text-xs text-neutral-500">Procura a palavra no texto de dentro dos PDFs. Para filtrar por <strong class="text-neutral-300">órgão, período (ano) ou ordem</strong>, use a <a href="/documentos/busca/" class="text-pm-ouro underline">Busca avançada</a>.</p>
+
+    {
+      setores.map((st) => (
+        <div class="mt-10">
+          <h3 class="font-titulo text-xl text-white uppercase"><a href={st.href} class="hover:text-pm-ouro">{st.nome}</a></h3>
+          <p class="mt-1 text-sm text-neutral-400">{st.descricao}</p>
+          <CartoesSecoes secoes={st.secoes} />
+        </div>
+      ))
+    }
+  </section>
+
+  <script is:inline src="/js/busca-indice.js" defer></script>
+  <script is:inline src="/js/documentos.js" defer></script>
+</Base>

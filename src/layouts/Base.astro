@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/oswald/600.css';
+import '@fontsource/orbitron/600.css';
+import '@fontsource/orbitron/800.css';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { site } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  /** true quando a última seção da página deve encostar no rodapé (ex.: mapa da página inicial) */
+  rodapeColado?: boolean;
+}
+
+const { titulo, descricao = site.descricao, rodapeColado = false } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} | ${site.sigla} - PMESP` : `${site.nome} | PMESP`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={descricao} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>{tituloCompleto}</title>
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-pm-ouro focus:px-4 focus:py-2 focus:font-semibold focus:text-black"
+    >
+      Pular para o conteúdo
+    </a>
+    <Cabecalho />
+    <main id="conteudo" class="flex-1">
+      <slot />
+    </main>
+    <Rodape colado={rodapeColado} />
+    <!-- Scripts locais (sem scripts inline, compatível com CSP restritiva) -->
+    <button type="button" id="voltar-topo" class="voltar-topo" aria-label="Voltar ao topo da página" title="Voltar ao topo">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+    </button>
+    <script is:inline src="/js/menu.js" defer></script>
+    <script is:inline src="/js/site.js" defer></script>
+  </body>
+</html>

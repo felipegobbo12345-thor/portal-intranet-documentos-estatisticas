@@ -1,0 +1,388 @@
+{
+ "_fonte": "DADOS FICTÍCIOS gerados por scripts/gerar-dados-demo.mjs (versão pública de demonstração).",
+ "atualizadoEm": "31/12/2025",
+ "anos": [
+  "2023",
+  "2024",
+  "2025"
+ ],
+ "unidades": [
+  "1º BPRv",
+  "2º BPRv",
+  "3º BPRv",
+  "4º BPRv",
+  "5º BPRv",
+  "6º BPRv"
+ ],
+ "indicadores": [
+  {
+   "id": "armas",
+   "titulo": "Apreensões de armas",
+   "unidade": "armas de fogo",
+   "tipo": "apreensao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      4,
+      2,
+      3,
+      3,
+      6,
+      5
+     ],
+     "cprv": 23
+    },
+    "2024": {
+     "bprv": [
+      3,
+      2,
+      7,
+      2,
+      4,
+      8
+     ],
+     "cprv": 26
+    },
+    "2025": {
+     "bprv": [
+      4,
+      9,
+      6,
+      5,
+      5,
+      7
+     ],
+     "cprv": 36
+    }
+   }
+  },
+  {
+   "id": "cigarros",
+   "titulo": "Apreensões de cigarros",
+   "unidade": "maços",
+   "tipo": "apreensao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      4132,
+      6447,
+      8024,
+      9254,
+      723,
+      14903
+     ],
+     "cprv": 43483
+    },
+    "2024": {
+     "bprv": [
+      6570,
+      833,
+      1280,
+      12701,
+      11176,
+      7864
+     ],
+     "cprv": 40424
+    },
+    "2025": {
+     "bprv": [
+      10923,
+      2718,
+      10381,
+      12166,
+      6756,
+      353
+     ],
+     "cprv": 43297
+    }
+   }
+  },
+  {
+   "id": "drogas",
+   "titulo": "Apreensões de drogas",
+   "unidade": "kg",
+   "tipo": "apreensao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      382,
+      384,
+      159,
+      105,
+      221,
+      96
+     ],
+     "cprv": 1347
+    },
+    "2024": {
+     "bprv": [
+      140,
+      83,
+      105,
+      297,
+      396,
+      255
+     ],
+     "cprv": 1276
+    },
+    "2025": {
+     "bprv": [
+      245,
+      405,
+      269,
+      241,
+      382,
+      219
+     ],
+     "cprv": 1761
+    }
+   }
+  },
+  {
+   "id": "art306",
+   "titulo": "Embriaguez ao volante (art. 306 do CTB)",
+   "unidade": "ocorrências",
+   "tipo": "ocorrencia",
+   "valores": {
+    "2023": {
+     "bprv": [
+      16,
+      56,
+      18,
+      64,
+      64,
+      67
+     ],
+     "cprv": 285
+    },
+    "2024": {
+     "bprv": [
+      22,
+      24,
+      44,
+      24,
+      60,
+      10
+     ],
+     "cprv": 184
+    },
+    "2025": {
+     "bprv": [
+      19,
+      60,
+      18,
+      48,
+      8,
+      37
+     ],
+     "cprv": 190
+    }
+   }
+  },
+  {
+   "id": "presos",
+   "titulo": "Pessoas presas",
+   "unidade": "pessoas",
+   "tipo": "pessoa",
+   "valores": {
+    "2023": {
+     "bprv": [
+      92,
+      132,
+      122,
+      122,
+      33,
+      133
+     ],
+     "cprv": 634
+    },
+    "2024": {
+     "bprv": [
+      146,
+      59,
+      113,
+      59,
+      48,
+      78
+     ],
+     "cprv": 503
+    },
+    "2025": {
+     "bprv": [
+      120,
+      17,
+      37,
+      44,
+      97,
+      145
+     ],
+     "cprv": 460
+    }
+   }
+  },
+  {
+   "id": "procurados",
+   "titulo": "Procurados capturados",
+   "unidade": "pessoas",
+   "tipo": "pessoa",
+   "valores": {
+    "2023": {
+     "bprv": [
+      30,
+      25,
+      11,
+      6,
+      14,
+      46
+     ],
+     "cprv": 132
+    },
+    "2024": {
+     "bprv": [
+      41,
+      14,
+      8,
+      33,
+      12,
+      21
+     ],
+     "cprv": 129
+    },
+    "2025": {
+     "bprv": [
+      42,
+      5,
+      10,
+      20,
+      32,
+      45
+     ],
+     "cprv": 154
+    }
+   }
+  },
+  {
+   "id": "roubo-cargas",
+   "titulo": "Cargas roubadas recuperadas",
+   "unidade": "cargas",
+   "tipo": "recuperacao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      4,
+      3,
+      5,
+      2,
+      4,
+      3
+     ],
+     "cprv": 21
+    },
+    "2024": {
+     "bprv": [
+      6,
+      3,
+      5,
+      5,
+      1,
+      2
+     ],
+     "cprv": 22
+    },
+    "2025": {
+     "bprv": [
+      6,
+      6,
+      4,
+      2,
+      3,
+      1
+     ],
+     "cprv": 22
+    }
+   }
+  },
+  {
+   "id": "veiculos",
+   "titulo": "Veículos recuperados",
+   "unidade": "veículos",
+   "tipo": "recuperacao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      44,
+      65,
+      65,
+      38,
+      21,
+      35
+     ],
+     "cprv": 268
+    },
+    "2024": {
+     "bprv": [
+      57,
+      30,
+      36,
+      54,
+      38,
+      63
+     ],
+     "cprv": 278
+    },
+    "2025": {
+     "bprv": [
+      10,
+      55,
+      31,
+      27,
+      54,
+      66
+     ],
+     "cprv": 243
+    }
+   }
+  },
+  {
+   "id": "outros",
+   "titulo": "Outras apreensões",
+   "unidade": "itens",
+   "tipo": "apreensao",
+   "valores": {
+    "2023": {
+     "bprv": [
+      30,
+      20,
+      15,
+      25,
+      9,
+      2
+     ],
+     "cprv": 101
+    },
+    "2024": {
+     "bprv": [
+      29,
+      21,
+      9,
+      18,
+      20,
+      7
+     ],
+     "cprv": 104
+    },
+    "2025": {
+     "bprv": [
+      6,
+      10,
+      12,
+      3,
+      20,
+      30
+     ],
+     "cprv": 81
+    }
+   }
+  }
+ ]
+}

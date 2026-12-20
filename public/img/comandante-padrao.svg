@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2128"/><stop offset="1" stop-color="#121418"/></linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#f)"/>
+  <circle cx="200" cy="190" r="80" fill="#2c313a"/>
+  <path d="M60 500 C60 380 120 320 200 320 C280 320 340 380 340 500 Z" fill="#2c313a"/>
+  <text x="200" y="470" text-anchor="middle" font-family="Arial" font-size="22" fill="#c99400">FOTO A DEFINIR</text>
+</svg>

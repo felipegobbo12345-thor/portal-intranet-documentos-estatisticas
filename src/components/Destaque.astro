@@ -1,0 +1,34 @@
+---
+// Foto principal da página inicial: fachada do CPRv com a viatura à frente (giroflex ligado).
+// A imagem de fundo é gerada por `npm run imagens` (scripts/tratar-imagens.mjs).
+import { site } from '../data/site';
+---
+
+<section class="destaque" aria-labelledby="titulo-destaque">
+  <div class="destaque__midia">
+    <!-- O "quadro" mantém a proporção 16:9 da foto, então as luzes ficam sempre sobre a viatura -->
+    <div class="destaque__quadro">
+      <img
+        src="/img/fundo-destaque.webp"
+        alt="Fachada da Polícia Rodoviária ao entardecer, com duas viaturas de giroflex ligado"
+        class="destaque__fundo"
+        width="1672"
+        height="941"
+        fetchpriority="high"
+      />
+      <span class="giroflex giroflex--vermelho luz-suv-v" aria-hidden="true"></span>
+      <span class="giroflex giroflex--azul luz-suv-a" aria-hidden="true"></span>
+      <span class="giroflex giroflex--vermelho luz-seda-v" aria-hidden="true"></span>
+      <span class="giroflex giroflex--azul luz-seda-a" aria-hidden="true"></span>
+      <div class="destaque__reflexo destaque__reflexo--vermelho" aria-hidden="true"></div>
+      <div class="destaque__reflexo destaque__reflexo--azul" aria-hidden="true"></div>
+    </div>
+    <div class="destaque__veu" aria-hidden="true"></div>
+  </div>
+
+  <!-- Título principal da página: não aparece na tela (o cabeçalho já mostra o nome),
+       mas continua disponível para leitores de tela e buscadores -->
+  <h1 id="titulo-destaque" class="sr-only">{site.nome} – {site.instituicao}</h1>
+
+  <div class="destaque__rastro" aria-hidden="true"></div>
+</section>

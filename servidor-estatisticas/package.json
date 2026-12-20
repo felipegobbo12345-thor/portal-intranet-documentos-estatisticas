@@ -1,0 +1,18 @@
+{
+  "name": "cprv-estatisticas-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Área restrita de Estatísticas do site CPRv: login, níveis de acesso e cadastro (PostgreSQL)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/app.mjs",
+    "criar-admin": "node --env-file-if-exists=.env scripts/criar-admin.mjs",
+    "seguranca": "npm audit --omit=dev"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

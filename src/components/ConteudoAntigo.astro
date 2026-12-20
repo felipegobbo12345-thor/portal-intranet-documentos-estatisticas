@@ -1,0 +1,24 @@
+---
+// Mostra uma página trazida do site antigo. O HTML foi limpo pelo script de importação
+// (scripts/importar-paginas-antigas.mjs): só p, títulos, listas, tabelas, imagens, vídeos e links.
+import type { Midia } from '../data/paginas-antigas';
+
+interface Props {
+  titulo: string;
+  html: string;
+  capa?: Midia | null;
+  voltar: { href: string; rotulo: string };
+  rotulo?: string;
+}
+const { titulo, html, capa, voltar, rotulo } = Astro.props;
+---
+
+<article class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+  <a href={voltar.href} class="text-sm text-pm-ouro hover:underline">← {voltar.rotulo}</a>
+  {rotulo && <p class="mt-6 font-titulo text-sm tracking-widest text-pm-ouro uppercase">{rotulo}</p>}
+  <h2 class:list={['font-titulo text-3xl text-white uppercase', rotulo ? 'mt-1' : 'mt-6']}>{titulo}</h2>
+  <div class="divisor-ouro mt-2"></div>
+  {capa && <img src={capa.url} alt="" aria-hidden="true" width={capa.w} height={capa.h} class="conteudo-antigo__capa" decoding="async" />}
+  <div class="conteudo-antigo" set:html={html} />
+  <p class="mt-10 border-t border-pm-borda pt-4 text-xs text-neutral-500">Conteúdo trazido do site anterior do CPRv.</p>
+</article>

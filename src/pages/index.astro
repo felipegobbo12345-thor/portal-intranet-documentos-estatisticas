@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Destaque from '../components/Destaque.astro';
+import Mapa from '../components/Mapa.astro';
+import { site } from '../data/site';
+import { navegacao } from '../data/navegacao';
+import unidades from '../../fontes-mapa/dados/unidades_cprv.json';
+
+const atalhos = navegacao.filter((i) => i.href !== '/');
+
+// Números do CPRv: batalhões, companhias e bases vêm do cadastro de unidades do Mapa
+const numerosCprv = [
+  ['1948', 'ano de criação'],
+  [String(unidades.batalhoes.filter((b) => b.bprv != null).length), 'batalhões'],
+  [String(unidades.companhias.length), 'companhias'],
+  [String(unidades.bases.length), 'bases operacionais'],
+];
+---
+
+<Base rodapeColado>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <script is:inline src="/vendor/leaflet/leaflet.js" defer></script>
+    <script is:inline src="/vendor/protomaps-leaflet.js" defer></script>
+    <script is:inline src="/js/mapa.js" defer></script>
+  </Fragment>
+  <Destaque />
+
+  <section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="titulo-acesso">
+    <h2 id="titulo-acesso" class="font-titulo text-2xl text-white uppercase">Acesso rápido</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-7">
+      {
+        atalhos.map((a) => (
+          <li>
+            <a
+              href={a.href}
+              class="cartao flex h-full min-h-20 items-center justify-center border-b-2 border-b-pm-ouro px-3 py-5 text-sm sm:text-base text-center font-titulo tracking-wide text-pm-ouro-claro uppercase"
+            >
+              {a.rotulo}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8" aria-labelledby="titulo-sobre">
+    <div class="cartao relative overflow-hidden p-6 md:p-10">
+      <img
+        src="/img/brasao-rodoviario.webp"
+        alt=""
+        aria-hidden="true"
+        width="714"
+        height="845"
+        loading="lazy"
+        class="pointer-events-none absolute -right-10 -bottom-16 h-80 w-auto opacity-[0.06]"
+      />
+      <div class="relative grid items-center gap-8 lg:grid-cols-5">
+        <div class="lg:col-span-3">
+          <p class="font-titulo text-sm tracking-widest text-pm-ouro uppercase">Desde 1948 · Os “Anjos do Asfalto”</p>
+          <h2 id="titulo-sobre" class="mt-1 font-titulo text-3xl text-white uppercase">Sobre o {site.sigla}</h2>
+          <div class="divisor-ouro mt-2"></div>
+          <p class="mt-4 text-neutral-300">
+            O <strong class="text-white">Comando de Policiamento Rodoviário</strong> é a unidade da Polícia Militar do Estado
+            de São Paulo responsável pela segurança de quem viaja pelas cerca de <strong class="text-white">22 mil quilômetros de rodovias estaduais</strong> paulistas. Tudo começou em 10 de
+            janeiro de 1948, com sessenta ex-combatentes da FEB patrulhando a recém-inaugurada Via Anchieta.
+          </p>
+          <p class="mt-3 text-neutral-300">
+            Hoje, 24 horas por dia, os policiais militares rodoviários previnem acidentes, fiscalizam o trânsito, socorrem
+            os usuários e combatem o crime nas estradas, com o <strong class="text-white">Tático Ostensivo Rodoviário
+            (TOR)</strong> à frente das maiores apreensões de drogas do Estado. Nos feriados, grandes operações reforçam a
+            presença nas rodovias, e campanhas educativas, como a carreta educativa do Policiamento Rodoviário, orientam
+            motoristas, motociclistas, ciclistas e pedestres.
+          </p>
+          <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {
+              numerosCprv.map(([n, t]) => (
+                <li class="sobre-numero">
+                  <p class="font-titulo text-3xl text-pm-ouro">{n}</p>
+                  <p class="text-xs text-neutral-400 uppercase">{t}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="/historico/" class="mapa-botao-principal">Conheça nossa história</a>
+            <a href="/tor/" class="mapa-botao">Conheça o TOR</a>
+          </div>
+        </div>
+        <figure class="historico-foto lg:col-span-2">
+          <img src="/img/historico/viatura-190-rodovia.webp" alt="Viatura 190 do Policiamento Rodoviário no acostamento com policiais fiscalizando o trânsito" width="525" height="394" loading="lazy" />
+          <figcaption>Presença nas rodovias, 24 horas por dia. Em emergência, ligue <strong class="text-pm-ouro-claro">190</strong>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sempre a última seção: o mapa encosta no rodapé -->
+  <Mapa />
+</Base>

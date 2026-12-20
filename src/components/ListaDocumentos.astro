@@ -1,0 +1,61 @@
+---
+// Lista de documentos com filtro (texto e ano). O filtro roda em /js/documentos.js (sem script inline).
+// Os PDFs enviados pela P3 pelo próprio site entram na lista pelo navegador (documentos.js → api arquivos-docs).
+import { type Documento, siglaTipo, tamanho, textoBusca } from '../data/acervo';
+
+interface Grupo { tipo: string; rotulo: string; itens: Documento[] }
+interface Props { grupos: Grupo[]; id: string; mostrarTipo?: boolean }
+const { grupos, id } = Astro.props;
+const todos = grupos.flatMap((g) => g.itens);
+const anos = [...new Set(todos.map((d) => d.ano).filter(Boolean))].sort().reverse();
+const numero = (d: Documento) => {
+  if (!d.numero && !d.ano) return '';
+  const sig = siglaTipo[d.tipo] ?? '';
+  const n = d.numero ? `nº ${d.numero.replace(/^0+(?=\d)/, '')}` : '';
+  return [sig, n, d.ano ? (n ? `/${d.ano}` : d.ano) : ''].filter(Boolean).join(' ').replace(' /', '/');
+};
+---
+
+<div class="doc-filtro" data-doc-filtro={id}>
+  <label class="doc-filtro__campo">
+    <span class="sr-only">Buscar por número, assunto ou autor</span>
+    <input type="search" placeholder="Número, assunto, autor ou palavra-chave do texto…" autocomplete="off" data-doc-busca />
+  </label>
+  <label class="doc-filtro__ano">
+    <span class="sr-only">Ano</span>
+    <select data-doc-ano>
+      <option value="">Todos os anos</option>
+      {anos.map((a) => <option value={a}>{a}</option>)}
+    </select>
+  </label>
+  <p class="doc-filtro__total" aria-live="polite"><span data-doc-total>{todos.length}</span> de <span data-doc-qtd>{todos.length}</span> documentos</p>
+</div>
+
+<div data-doc-lista={id}>
+  {
+    grupos.map((g) => (
+      <section class="doc-grupo" data-doc-grupo data-doc-tipo={g.tipo}>
+        {grupos.length > 1 && (
+          <h3 class="doc-grupo__titulo">
+            {g.rotulo} <span class="doc-grupo__qtd">({g.itens.length})</span>
+          </h3>
+        )}
+        <ul class="doc-lista">
+          {g.itens.map((d) => (
+            <li class="doc-item" data-doc-item data-ano={d.ano} data-busca={textoBusca(numero(d), d.titulo, d.orgao, d.autor ?? '', d.curso ?? '', d.ano)}>
+              <a href={d.url} target="_blank" rel="noopener" class="doc-item__link">
+                <span class="doc-item__icone" aria-hidden="true">PDF</span>
+                <span class="doc-item__texto">
+                  {numero(d) && <span class="doc-item__num">{numero(d)}</span>}
+                  <span class="doc-item__titulo">{d.titulo}</span>
+                  <span class="doc-item__meta">{[d.autor, d.curso, d.orgao && d.orgao !== 'CPRv' && d.orgao !== 'CONTRAN' ? d.orgao : '', tamanho(d.kb)].filter(Boolean).join(' · ')}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <p class="doc-vazio" data-doc-vazio hidden>Nenhum documento encontrado com esse filtro.</p>
+</div>

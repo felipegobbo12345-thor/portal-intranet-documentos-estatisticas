@@ -1,0 +1,84 @@
+---
+import ContaBarra from '../../components/ContaBarra.astro';
+// Administração das contas de UMA área: /admin/usuarios/ = Estatísticas; /admin/usuarios/?a=reservados = BI Reservados.
+// Cada área tem a própria tabela de cadastro e o próprio login; a API confere de novo cada ação.
+// O Nginx só entrega esta página a administradores conectados, e a API confere de novo cada ação.
+import Base from '../../layouts/Base.astro';
+import TituloPagina from '../../components/TituloPagina.astro';
+---
+
+<Base titulo="Pessoas com acesso" descricao="Pedidos e pessoas com acesso às áreas restritas do CPRv.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/admin-usuarios.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Pessoas com acesso" subtitulo="Aprove os pedidos e gerencie as contas da sua área." />
+
+  <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <ContaBarra volta="/admin/usuarios/" />
+
+    <p class="adm-area">Área: <strong data-adm-area></strong></p>
+    <h2 class="font-titulo text-2xl text-white uppercase">Pedidos de acesso</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-3 text-sm text-neutral-400">
+      Cada policial pede o acesso na tela <a class="adm-link" href="/solicitar-acesso/">Solicitar acesso</a> (link "Solicitar acesso" na tela de login) e cria a própria senha.
+      Confira se a pessoa é mesmo quem diz ser antes de aprovar. Ninguém, nem o administrador, fica sabendo a senha.
+    </p>
+    <p class="acesso-msg mt-4" data-pedidos-msg role="status" hidden></p>
+    <p class="mt-4 text-sm text-neutral-400" data-sem-pedidos hidden>Nenhum pedido aguardando aprovação.</p>
+    <div class="adm-tabela-rolagem" data-pedidos-caixa hidden>
+      <table class="adm-tabela">
+        <thead><tr><th>RE</th><th>Nome</th><th>Unidade</th><th>Pedido</th><th>Ações</th></tr></thead>
+        <tbody data-pedidos></tbody>
+      </table>
+    </div>
+
+    <div class="cartao adm-provisoria mt-8" data-provisoria role="alert" hidden>
+      <h3 class="font-titulo text-xl text-pm-ouro-claro uppercase">Senha provisória</h3>
+      <p>Para <strong data-provisoria-quem></strong>:</p>
+      <p class="adm-provisoria__senha"><code data-provisoria-senha></code> <button type="button" class="adm-acao" data-provisoria-copiar>Copiar</button></p>
+      <p class="acesso-dica">Passe pessoalmente ou por mensagem direta. Vale 24 horas e só aparece agora; no primeiro acesso a pessoa cria a senha dela.</p>
+      <button type="button" class="adm-acao" data-provisoria-fechar>Fechar</button>
+    </div>
+
+    <h2 class="mt-10 font-titulo text-2xl text-white uppercase">Pessoas com acesso</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="acesso-msg mt-4" data-lista-msg role="status" hidden></p>
+    <div class="adm-tabela-rolagem">
+      <table class="adm-tabela">
+        <thead><tr><th>Usuário</th><th>Nome</th><th>Unidade</th><th>Nível</th><th data-so-estat>Pode ver</th><th>Situação</th><th>Último acesso</th><th>Ações</th></tr></thead>
+        <tbody data-lista></tbody>
+      </table>
+    </div>
+
+    <!-- Editor do que a pessoa pode ver (aberto por "Aprovar" ou "O que pode ver") -->
+    <form class="cartao adm-perm mt-8" data-perm hidden novalidate>
+      <h3 class="font-titulo text-xl text-pm-ouro-claro uppercase" data-perm-titulo></h3>
+      <p class="acesso-dica" data-perm-dica></p>
+      <label class="acesso-campo adm-perm__nivel" data-perm-nivel-caixa>
+        <span>Nível de acesso</span>
+        <select name="nivel">
+          <option value="consulta">Consulta: só consulta</option>
+          <option value="administrador">Administrador: consulta e gerencia as contas desta área</option>
+        </select>
+      </label>
+      <div data-perm-grupos></div>
+      <p class="acesso-msg" data-perm-msg role="alert" hidden></p>
+      <div class="flex flex-wrap gap-2">
+        <button type="submit" class="acesso-botao adm-perm__salvar" data-perm-salvar>Salvar</button>
+        <button type="button" class="adm-acao" data-perm-cancelar>Cancelar</button>
+      </div>
+    </form>
+
+    <h2 class="mt-10 font-titulo text-2xl text-white uppercase">Registro de acessos</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-3 text-sm text-neutral-400">Últimos 200 eventos desta área: entradas, senhas erradas, bloqueios, pedidos, aprovações, senhas provisórias, trocas de senha e exclusões. Não pode ser apagado.</p>
+    <div class="adm-tabela-rolagem">
+      <table class="adm-tabela">
+        <thead><tr><th>Quando</th><th>Ação</th><th>Usuário</th><th>IP</th><th>Detalhe</th></tr></thead>
+        <tbody data-registro></tbody>
+      </table>
+    </div>
+  </section>
+</Base>

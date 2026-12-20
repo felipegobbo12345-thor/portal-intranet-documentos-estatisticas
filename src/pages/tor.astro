@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+import estat from '../data/estatisticas.json';
+
+// TOR – Tático Ostensivo Rodoviário.
+// Fontes (pesquisa na internet, nov/2026 — a validar pelo CPRv):
+//  - PMESP, "A Polícia Militar Rodoviária comemora sua criação" (fontes-historico/AniversarioPolRodov.pdf): criação em 30/09/1987 e missão.
+//  - ASPOMIL, "TOR: 38 anos de história…" (06/11/2025) e Jornal Cidade RC (01/10/2017): Cel PM Ralph Rosário Solimeo,
+//    20 Veraneios, inspiração no Tático Móvel, frase "O TOR não cuida de trânsito, só cuida de crime".
+//  - Jovem Pan (03/10/2021): viaturas de maior porte, rota do tráfico.
+//  - Resultados: planilha oficial do CPRv (src/data/estatisticas.json).
+//  - J1 Diário (01/10/2020): recorde de 119,2 t de drogas apreendidas em 2020 (até 28/09).
+//  - Curso de Especialização Profissional (CEP TOR): notícias de PM-AL e PM-TO sobre oficiais formados em SP.
+// Fotos (fontes em fontes-historico/internet): TOR Jundiaí — Lmportella, Wikimedia Commons (CC BY-SA 4.0);
+// frota e operação 2020 — Governo do Estado de São Paulo, Flickr "Entrega de viaturas | Polícia Militar Rodoviária" (CC BY 2.0).
+// Créditos obrigatórios pelas licenças aparecem nas legendas.
+
+const numeros = [
+  ['1987', 'criação, em 30 de setembro'],
+  ['20', 'Veraneios na primeira frota'],
+  ['+100 t', 'de drogas apreendidas em 2025'],
+  ['1 em 2', 'mais da metade das drogas apreendidas no Estado'],
+];
+
+const missao = [
+  ['Tráfico de drogas', 'Interceptação de cargas de entorpecentes que entram no Estado pelos corredores rodoviários do interior.'],
+  ['Roubo e furto de cargas', 'Prevenção e repressão imediata aos crimes contra o transporte de cargas nas rodovias paulistas.'],
+  ['Armas e contrabando', 'Apreensão de armas de fogo e de mercadorias contrabandeadas, como cigarros, e de dinheiro ilícito.'],
+  ['Procurados pela Justiça', 'Abordagens que resultam todos os anos na prisão de foragidos e de autores de crimes.'],
+];
+
+const linha = [
+  {
+    ano: '1987',
+    titulo: 'Nasce o TOR',
+    texto:
+      'Idealizado pelo Coronel PM Ralph Rosário Solimeo, o Tático Ostensivo Rodoviário é criado em 30 de setembro para adequar o Policiamento Rodoviário à complexidade da malha paulista. Inspirado no Tático Móvel da Capital, começa com 20 viaturas Veraneio.',
+  },
+  {
+    ano: '1992',
+    titulo: 'TOR no interior',
+    texto:
+      'Uma equipe do TOR passa a ter sede em Rio Claro, às margens da Rodovia Washington Luís, reforçando o combate ao crime nos eixos rodoviários do interior paulista.',
+  },
+  {
+    ano: '2017',
+    titulo: '30 anos',
+    texto:
+      'O TOR completa três décadas reconhecido como pioneiro e referência obrigatória, em nível nacional, no combate ao crime nas rodovias.',
+  },
+  {
+    ano: '2020',
+    titulo: 'Recorde histórico',
+    texto:
+      'Com grande contribuição do TOR, o Policiamento Rodoviário apreende 119,2 toneladas de drogas até setembro, o maior número da série histórica até então, mais que o dobro do mesmo período de 2019.',
+  },
+  {
+    ano: 'Hoje',
+    titulo: 'Referência nacional',
+    texto:
+      'Pioneiro no País, o TOR inspirou a criação de grupos semelhantes em outras polícias. Oficiais de outros Estados vêm a São Paulo fazer o Curso de Especialização Profissional em Patrulhamento Tático Ostensivo Rodoviário.',
+  },
+];
+
+// Resultados do Policiamento Rodoviário no último ano fechado: mesmos dados da página Estatísticas
+// (src/data/estatisticas.json, planilha oficial do CPRv).
+const anoRes = estat.anos[estat.anos.length - 1] as '2023' | '2024' | '2025';
+const tot = (id: string) => estat.indicadores.find((i) => i.id === id)!.valores[anoRes].cprv;
+const n0 = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+const resultados = [
+  [(tot('drogas') / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' t', 'de drogas apreendidas'],
+  [n0(tot('cigarros')), 'maços de cigarro apreendidos'],
+  [n0(tot('armas')), 'armas de fogo apreendidas'],
+  [n0(tot('presos')), 'pessoas presas ou apreendidas'],
+  [n0(tot('procurados')), 'procurados capturados'],
+];
+
+const galeria = [
+  {
+    src: '/img/tor/tor-sw4-2019.webp',
+    alt: 'Caminhonete Hilux SW4 do TOR, com o padrão Polícia Rodoviária e a inscrição TOR na traseira',
+    legenda: 'Viatura Hilux SW4 do TOR (2019).',
+    credito: 'Foto: acervo do CPRv',
+  },
+  {
+    src: '/img/tor/tor-distintivo-2019.webp',
+    alt: 'Detalhe do braço de um policial com o distintivo do Policiamento Rodoviário e a tarja TOR, com uma viatura ao fundo',
+    legenda: 'Distintivo do Policiamento Rodoviário e a tarja do TOR.',
+    credito: 'Foto: acervo do CPRv',
+  },
+  {
+    src: '/img/tor/tor-formatura-2020.webp',
+    alt: 'Policial do TOR recebendo um certificado de um oficial durante formatura, com a tropa ao fundo',
+    legenda: 'Entrega de certificado a policial do TOR em formatura (2020).',
+    credito: 'Foto: acervo do CPRv (Alex Bony)',
+  },
+  {
+    src: '/img/tor/frota-2020.webp',
+    alt: 'Viaturas novas do Policiamento Rodoviário enfileiradas: sedãs Corolla à frente e caminhonetes Trailblazer com quebra-mato ao fundo',
+    legenda: 'Frota moderna do Policiamento Rodoviário, com caminhonetes Trailblazer (2020).',
+    credito: 'Foto: Governo do Estado de São Paulo (CC BY 2.0)',
+  },
+  {
+    src: '/img/tor/operacao-rodovia-2020.webp',
+    alt: 'Vista aérea de viaturas da Polícia Rodoviária enfileiradas no acostamento de uma rodovia duplicada, com policiais ao lado',
+    legenda: 'Viaturas e policiais rodoviários em operação no acostamento (2020).',
+    credito: 'Foto: Governo do Estado de São Paulo (CC BY 2.0)',
+  },
+  {
+    src: '/img/tor/policial-viatura-2020.webp',
+    alt: 'Policial militar rodoviária usando o rádio ao lado de uma viatura nova 190',
+    legenda: 'Policial militar rodoviária junto à viatura nova (2020).',
+    credito: 'Foto: Governo do Estado de São Paulo (CC BY 2.0)',
+  },
+];
+---
+
+<Base
+  titulo="TOR – Tático Ostensivo Rodoviário"
+  descricao="O Tático Ostensivo Rodoviário (TOR) da Polícia Militar do Estado de São Paulo: história, missão e resultados no combate ao crime nas rodovias paulistas desde 1987."
+>
+  <TituloPagina titulo="TOR – Tático Ostensivo Rodoviário" subtitulo="A força tática do Policiamento Rodoviário paulista desde 1987." />
+
+  <!-- Apresentação -->
+  <section class="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <p class="font-titulo text-sm tracking-widest text-pm-ouro uppercase">30 de setembro de 1987</p>
+        <h2 class="mt-1 font-titulo text-3xl text-white uppercase">O crime caminha na estrada</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-4 text-neutral-300">
+          Até os anos 1980, o Policiamento Rodoviário se dedicava sobretudo à fiscalização de trânsito e ao atendimento de
+          acidentes. Mas o crime também usava as rodovias. Para enfrentá-lo, o Coronel PM <strong class="text-white">Ralph Rosário Solimeo</strong> idealizou uma força tática própria para as estradas:
+          o <strong class="text-white">Tático Ostensivo Rodoviário</strong>.
+        </p>
+        <p class="mt-3 text-neutral-300">
+          O TOR trouxe viaturas de maior porte, armamento mais pesado e treinamento para ocorrências de alto risco. Sua
+          missão é atuar como <strong class="text-white">Força Tática nas rodovias</strong>, com equipamentos, técnicas e
+          táticas específicas de polícia ostensiva e de preservação da ordem pública.
+        </p>
+        <blockquote class="tor-citacao">
+          <p>“O TOR não cuida de trânsito, só cuida de crime.”</p>
+          <footer>Cel PM Ralph Rosário Solimeo, idealizador do TOR</footer>
+        </blockquote>
+      </div>
+      <figure class="historico-foto tor-foto">
+        <img src="/img/tor/tor-jundiai.webp" alt="Três caminhonetes Hilux SW4 do TOR estacionadas lado a lado na sede em Jundiaí, com o letreiro TOR na parede" width="1200" height="900" />
+        <figcaption>Viaturas do TOR na sede de Jundiaí. <span class="text-neutral-500">Foto: Lmportella (CC BY-SA 4.0)</span></figcaption>
+      </figure>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {
+        numeros.map(([n, t]) => (
+          <li class="cartao p-4 text-center">
+            <p class="font-titulo text-3xl text-pm-ouro">{n}</p>
+            <p class="mt-1 text-sm text-neutral-400">{t}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Missão -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Missão</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 max-w-4xl text-neutral-300">
+      Prevenção e repressão imediata às ocorrências de maior vulto nos eixos rodoviários paulistas.
+    </p>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        missao.map(([t, d]) => (
+          <li class="cartao border-t-2 border-t-pm-ouro p-5">
+            <h3 class="font-titulo text-lg text-pm-ouro-claro uppercase">{t}</h3>
+            <p class="mt-2 text-sm text-neutral-300">{d}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Linha do tempo -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Trajetória</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ol class="tor-linha mt-6">
+      {
+        linha.map((m) => (
+          <li class="tor-linha__item">
+            <span class="tor-linha__ponto" aria-hidden="true"></span>
+            <p class="font-titulo text-2xl text-pm-ouro">{m.ano}</p>
+            <h3 class="font-titulo text-lg text-white uppercase">{m.titulo}</h3>
+            <p class="mt-1 text-sm text-neutral-300">{m.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Como atua + formação -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="cartao p-6">
+        <h2 class="font-titulo text-2xl text-white uppercase">Como atua</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <ul class="tor-lista mt-4">
+          <li><strong>Inteligência:</strong> as equipes são empregadas com base em análise criminal, estatísticas e informações da comunidade.</li>
+          <li><strong>Rotas do tráfico:</strong> grande parte da droga entra no País pelo modal rodoviário; corredores do interior, como a região de Bauru, concentram grandes apreensões.</li>
+          <li><strong>Batedores:</strong> as equipes identificam os veículos que seguem à frente para avisar se o caminho está livre para a carga ilícita.</li>
+          <li><strong>Patrulhamento e abordagens:</strong> patrulhamento ostensivo preventivo, bloqueios e fiscalizações nas rodovias e nos seus acessos.</li>
+          <li><strong>Integração:</strong> apoio do helicóptero Águia e operações conjuntas com outras forças, inclusive de outros Estados.</li>
+        </ul>
+      </div>
+      <div class="cartao p-6">
+        <h2 class="font-titulo text-2xl text-white uppercase">Formação</h2>
+        <div class="divisor-ouro mt-2"></div>
+        <p class="mt-4 text-neutral-300">
+          Para integrar o TOR, o policial passa pelo <strong class="text-white">Curso de Especialização Profissional em
+          Patrulhamento Tático Ostensivo Rodoviário (CEP TOR)</strong>, com mais de 160 horas-aula.
+        </p>
+        <ul class="tor-lista mt-3">
+          <li>Doutrina do TOR e procedimentos operacionais padrão;</li>
+          <li>Uso da força no ambiente rodoviário;</li>
+          <li>Abordagem a veículos e operações rodoviárias especiais.</li>
+        </ul>
+        <p class="mt-3 text-neutral-300">
+          O curso é referência no País e já formou oficiais de outras Polícias Militares, como as de Alagoas e do Tocantins.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Resultados</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 max-w-4xl text-neutral-300">
+      O TOR responde por mais da metade das drogas apreendidas no Estado de São Paulo. Em {anoRes}, o
+      Policiamento Rodoviário, com a participação das equipes do TOR, registrou:
+    </p>
+    <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      {
+        resultados.map(([n, t]) => (
+          <li class="cartao border-b-2 border-b-pm-ouro p-4 text-center">
+            <p class="font-titulo text-3xl text-white">{n}</p>
+            <p class="mt-1 text-sm text-neutral-400">{t}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Galeria -->
+  <section class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
+    <h2 class="font-titulo text-2xl text-white uppercase">Galeria</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        galeria.map((f) => (
+          <li>
+            <figure class="historico-foto historico-foto--galeria tor-foto h-full">
+              <img src={f.src} alt={f.alt} width="1024" height="768" loading="lazy" />
+              <figcaption>{f.legenda} <span class="text-neutral-500">{f.credito}</span></figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Denúncia -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="tor-denuncia">
+      <div>
+        <h2 class="font-titulo text-2xl text-white uppercase">Viu algo suspeito na rodovia?</h2>
+        <p class="mt-1 text-neutral-300">Denuncie. Sua informação ajuda o TOR a tirar o crime das estradas.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="tel:190" class="mapa-botao-principal">Emergência 190</a>
+        <a href="tel:181" class="mapa-botao">Disque-Denúncia 181 (anônimo)</a>
+      </div>
+    </div>
+  </section>
+</Base>

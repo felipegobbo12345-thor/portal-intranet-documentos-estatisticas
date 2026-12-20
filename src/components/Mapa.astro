@@ -1,0 +1,123 @@
+---
+// Mapa do CPRv (última seção da página inicial, colada no rodapé).
+// Dados: public/mapa/dados (gerados por `npm run mapa` a partir de fontes-mapa/dados).
+// Mapa de fundo: public/mapa/fundo/sp.pmtiles (servido pelo próprio site, sem nada externo).
+// Toda a lógica fica em public/js/mapa.js (sem script inline, compatível com a CSP).
+const batalhoes = [1, 2, 3, 4, 5, 6];
+---
+
+<section id="mapa" class="mapa mt-14 scroll-mt-4" aria-labelledby="titulo-mapa">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 id="titulo-mapa" class="font-titulo text-2xl text-white uppercase">Mapa do CPRv</h2>
+    <div class="divisor-ouro mt-2"></div>
+    <p class="mt-4 max-w-3xl text-neutral-300">
+      Áreas dos batalhões, rodovias e unidades do Policiamento Rodoviário. Precisa de apoio? Use sua localização
+      para encontrar a base operacional mais próxima e o telefone dela.
+    </p>
+
+    <!-- Filtros e pesquisa -->
+    <div class="mapa-controles cartao mt-6 p-4">
+      <div class="mapa-grupo">
+        <span class="mapa-rotulo">Batalhões</span>
+        <div class="mapa-chips" id="mapa-chips-batalhao">
+          <button type="button" class="mapa-chip" data-b="" aria-pressed="true">Todos</button>
+          {
+            batalhoes.map((b) => (
+              <button type="button" class="mapa-chip" data-b={b} aria-pressed="false">
+                <span class:list={['mapa-num', `bprv-${b}`]}>{b}</span>
+                {b}º BPRv
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="mapa-grupo">
+        <span class="mapa-rotulo">Mostrar</span>
+        <div class="mapa-chips" id="mapa-chips-unidades">
+          <button type="button" class="mapa-chip" data-k="batalhao" aria-pressed="false">
+            <img src="/mapa/dados/icone-sede-batalhao.png" alt="" width="16" height="16" />Sede do Batalhão
+          </button>
+          <button type="button" class="mapa-chip" data-k="companhia" aria-pressed="false">
+            <img src="/mapa/dados/icone-sede-companhia.png" alt="" width="16" height="16" />Sede de Companhia
+          </button>
+          <button type="button" class="mapa-chip" data-k="base" aria-pressed="true">
+            <img src="/mapa/dados/icone-base-operacional.png" alt="" width="16" height="16" />Base Operacional
+          </button>
+        </div>
+      </div>
+      <div class="mapa-grupo">
+        <span class="mapa-rotulo">Pesquisar</span>
+        <div class="mapa-busca">
+          <label class="sr-only" for="mapa-txt-unidade">Buscar cidade ou unidade</label>
+          <input
+            id="mapa-txt-unidade"
+            list="mapa-lista-unidades"
+            maxlength="50"
+            autocomplete="off"
+            placeholder="Cidade ou unidade (ex.: Itatiba, BOp 031/1)"
+            class="mapa-campo mapa-campo--largo"
+          />
+          <datalist id="mapa-lista-unidades"></datalist>
+          <button type="button" id="mapa-btn-unidade" class="mapa-botao">Buscar</button>
+        </div>
+        <div class="mapa-busca">
+          <label class="sr-only" for="mapa-sel-rodovia">Rodovia</label>
+          <select id="mapa-sel-rodovia" class="mapa-campo"><option value="">Rodovia</option></select>
+          <span>km</span>
+          <label class="sr-only" for="mapa-txt-km">km</label>
+          <input id="mapa-txt-km" class="mapa-campo mapa-campo--km" inputmode="numeric" maxlength="3" placeholder="000" />
+          <span>+</span>
+          <label class="sr-only" for="mapa-txt-m">metros</label>
+          <input id="mapa-txt-m" class="mapa-campo mapa-campo--km" inputmode="numeric" maxlength="3" placeholder="000" />
+          <span>m</span>
+          <button type="button" id="mapa-btn-local" class="mapa-botao">Localizar</button>
+        </div>
+        <button type="button" id="mapa-btn-limpar" class="mapa-botao mapa-botao--limpar">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path>
+          </svg>
+          Limpar pesquisa
+        </button>
+        <span id="mapa-msg" class="mapa-msg" role="status"></span>
+      </div>
+    </div>
+
+    <!-- Base mais próxima -->
+    <div class="cartao mt-4 p-4 sm:p-6">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <button type="button" id="mapa-localizar" class="mapa-botao-principal">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+          </svg>
+          Encontrar a base mais próxima
+        </button>
+        <p class="text-sm text-neutral-400">
+          Sua localização é usada só no seu aparelho para calcular a base mais próxima; nada é enviado ou guardado.
+          Em emergência ligue <a href="tel:190" class="font-bold text-pm-ouro-claro">190</a>.
+        </p>
+      </div>
+      <div id="mapa-resultado" class="mapa-resultado" aria-live="polite"></div>
+    </div>
+
+    <!-- Legenda -->
+    <div class="mapa-legenda mt-4">
+      {
+        batalhoes.map((b) => (
+          <span>
+            <span class:list={['mapa-cor', `bprv-${b}`]} />
+            {b}º BPRv
+          </span>
+        ))
+      }
+      <span><span class="mapa-cor bprv-capital"></span>Capital (sem batalhão)</span>
+      <span><span class="mapa-cor bprv-6"></span>SP-021 Rodoanel: 6º BPRv</span>
+      <span>Linha cinza: rodovia da malha do CPRv</span>
+      <span><b>Clique direito</b> no mapa (no celular, segure o dedo): km e responsável do ponto</span>
+    </div>
+  </div>
+
+  <!-- O mapa ocupa a largura toda e encosta no rodapé -->
+  <div class="mapa-tela mt-4" id="mapa-tela" role="region" aria-label="Mapa interativo do CPRv">
+    <p class="mapa-carregando" id="mapa-carregando">Carregando o mapa…</p>
+  </div>
+</section>

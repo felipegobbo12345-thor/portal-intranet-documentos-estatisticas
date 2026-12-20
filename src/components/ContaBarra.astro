@@ -1,0 +1,40 @@
+---
+// Barra "Conectado" das áreas restritas: quem entrou, em qual área e com qual nível, e os atalhos.
+// O texto e quais botões aparecem são preenchidos por public/js/acesso.js (só textContent). Ícones em SVG, sem estilo inline.
+interface Props {
+  /** Página para onde volta depois de trocar a senha (o acesso.js ajusta pela área). */
+  volta: string;
+}
+const { volta } = Astro.props;
+---
+
+<div class="conta-barra" data-conta hidden>
+  <div class="conta-barra__quem">
+    <span class="conta-barra__avatar" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    </span>
+    <span class="conta-barra__texto">
+      <span class="conta-barra__rotulo">Conectado</span>
+      <strong data-conta-nome></strong>
+    </span>
+    <span class="conta-barra__papel" data-conta-papel hidden></span>
+  </div>
+  <nav class="conta-barra__acoes" aria-label="Atalhos da conta">
+    <a class="conta-botao" href="/admin/usuarios/" data-conta-admin hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18.5 14.5A6.5 6.5 0 0 1 21.5 20"></path></svg>
+      Pessoas com acesso
+    </a>
+    <a class="conta-botao" href="/admin/arquivos/?a=reservados" data-conta-arquivos hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M12 11v6M9 14l3-3 3 3"></path></svg>
+      Gerenciar arquivos
+    </a>
+    <a class="conta-botao" href={`/nova-senha/?volta=${volta}`} data-conta-senha>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14.5 8.5l2 2"></path></svg>
+      Trocar minha senha
+    </a>
+    <button type="button" class="conta-botao conta-botao--sair" data-conta-sair>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="m16 17 5-5-5-5M21 12H9"></path></svg>
+      Sair
+    </button>
+  </nav>
+</div>

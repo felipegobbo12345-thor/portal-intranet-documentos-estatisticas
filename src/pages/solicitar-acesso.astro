@@ -1,0 +1,56 @@
+---
+// Pedido de acesso às Estatísticas: o próprio policial informa os dados e cria a senha.
+// O pedido fica pendente até um administrador aprovar (tela /admin/usuarios/). Nenhuma senha é enviada ou mostrada.
+import Base from '../layouts/Base.astro';
+import TituloPagina from '../components/TituloPagina.astro';
+const unidades = ['CPRv', '1º BPRv', '2º BPRv', '3º BPRv', '4º BPRv', '5º BPRv', '6º BPRv', 'EsPRv'];
+---
+
+<Base titulo="Solicitar acesso" descricao="Pedido de acesso às estatísticas do CPRv.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/solicitar-acesso.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Área restrita" subtitulo="Peça o seu acesso às estatísticas do CPRv." />
+
+  <section class="mx-auto max-w-md px-4 py-12">
+    <form class="acesso-cartao" data-solicitar novalidate>
+      <h2 class="font-titulo text-xl text-white uppercase">Solicitar acesso</h2>
+      <p class="acesso-dica">Preencha os seus dados e crie a sua senha. O acesso é liberado depois que um administrador aprovar o pedido.</p>
+      <label class="acesso-campo">
+        <span>RE (será o seu usuário)</span>
+        <input name="usuario" autocomplete="username" inputmode="numeric" autocapitalize="none" spellcheck="false" maxlength="12" required />
+      </label>
+      <label class="acesso-campo"><span>Nome completo</span><input name="nome" maxlength="120" autocomplete="name" required /></label>
+      <label class="acesso-campo"><span>Posto/graduação</span><input name="posto" maxlength="40" autocomplete="off" placeholder="Ex.: 1º Sgt PM" required /></label>
+      <label class="acesso-campo">
+        <span>Unidade</span>
+        <input name="unidade" maxlength="60" autocomplete="off" list="sol-unidades" required />
+        <datalist id="sol-unidades">{unidades.map((u) => <option value={u} />)}</datalist>
+      </label>
+      <label class="acesso-campo">
+        <span>Crie a sua senha</span>
+        <input name="senha" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+      </label>
+      <fieldset class="acesso-campo acesso-quer">
+        <legend>O que você precisa acessar?</legend>
+        <label><input type="checkbox" name="quer" value="estatisticas" /> Estatísticas</label>
+        <label><input type="checkbox" name="quer" value="reservados" /> Boletins Internos Reservados (confidencial)</label>
+      </fieldset>
+      <label class="acesso-campo">
+        <span>Repita a senha</span>
+        <input name="confirmar" type="password" autocomplete="new-password" minlength="10" maxlength="128" required />
+      </label>
+      <ul class="acesso-regras">
+        <li>pelo menos 10 caracteres, com letras e números;</li>
+        <li>não pode conter o seu RE;</li>
+        <li>é pessoal: ninguém, nem o administrador, fica sabendo dela.</li>
+      </ul>
+      <p class="acesso-msg" data-msg role="alert" hidden></p>
+      <button type="submit" class="acesso-botao">Enviar pedido</button>
+      <p class="acesso-dica">Já tem acesso? <a href="/entrar/">Entrar</a></p>
+    </form>
+    <noscript><p class="doc-vazio">O pedido precisa do JavaScript ativado no navegador.</p></noscript>
+  </section>
+</Base>

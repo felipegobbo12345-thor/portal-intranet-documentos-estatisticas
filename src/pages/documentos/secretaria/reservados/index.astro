@@ -1,0 +1,67 @@
+---
+import ContaBarra from '../../../../components/ContaBarra.astro';
+// Boletins Internos Reservados (CONFIDENCIAL). Na intranet esta página vira index.php com login (privado/guarda.php).
+// A lista e os PDFs NÃO estão nesta página: public/js/reservados.js pede à API (api/index.php?r=reservados),
+// que só responde para administrador ou pessoa autorizada. Cada PDF aberto fica no registro de acessos.
+import Base from '../../../../layouts/Base.astro';
+import TituloPagina from '../../../../components/TituloPagina.astro';
+---
+
+<Base titulo="Boletins Internos Reservados" descricao="Boletins Internos Reservados do CPRv (acesso restrito).">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <script is:inline src="/js/acesso.js" defer></script>
+    <script is:inline src="/js/reservados.js" defer></script>
+  </Fragment>
+  <TituloPagina titulo="Boletins Internos Reservados" />
+
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <ContaBarra volta="/documentos/secretaria/reservados/" />
+    <p class="doc-voltar"><a href="/documentos/secretaria/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Voltar para Secretaria</a></p>
+    <div class="titulo-busca">
+      <div>
+        <h2 class="font-titulo text-2xl text-white uppercase">🔒 Boletins Internos Reservados</h2>
+        <div class="divisor-ouro mt-2"></div>
+      </div>
+      <form class="titulo-busca__form" role="search" aria-label="Buscar nos Boletins Internos Reservados" data-res-geral hidden>
+        <label class="titulo-busca__campo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span class="sr-only">Palavra para buscar dentro dos Boletins Reservados</span>
+          <input type="search" name="q" placeholder="Buscar no texto: nome, RE, punição, elogio…" autocomplete="off" required />
+        </label>
+        <button type="submit">Buscar</button>
+        <button type="button" class="titulo-busca__avancada" data-res-limpar hidden>Limpar busca</button>
+      </form>
+    </div>
+    <p class="reservado-aviso">
+      <strong>CONFIDENCIAL.</strong> Uso restrito às pessoas autorizadas. Não repasse, não imprima sem necessidade e não salve em
+      computadores de uso comum. Cada boletim aberto fica registrado com o seu nome, data e hora.
+    </p>
+
+    <p class="acesso-msg" data-res-msg role="status">Carregando…</p>
+
+    <div class="res-resultados" data-res-resultados hidden>
+      <p class="doc-filtro__total" aria-live="polite" data-res-resultados-total></p>
+      <div data-res-resultados-lista></div>
+    </div>
+
+    <div data-res-conteudo hidden>
+      <div class="bol-anos" data-res-anos></div>
+      <div class="bol-painel" data-res-painel hidden>
+        <div class="doc-filtro">
+          <h3 class="font-titulo text-xl text-white uppercase">Reservados de <span data-res-titulo></span></h3>
+          <label class="doc-filtro__campo">
+            <span class="sr-only">Número do boletim ou palavra-chave</span>
+            <input type="search" placeholder="Número do boletim ou palavra-chave (ex.: 4 ou licença)" autocomplete="off" data-res-busca />
+          </label>
+          <p class="doc-filtro__total" aria-live="polite" data-res-total></p>
+        </div>
+        <ul class="bol-lista" data-res-lista></ul>
+      </div>
+    </div>
+    <noscript><p class="doc-vazio">Ative o JavaScript para consultar os boletins.</p></noscript>
+  </section>
+
+  <!-- Modelos (não aparecem): garantem que as classes usadas pelo script existam no CSS gerado -->
+  <div hidden><h3 class="res-resultados__ano"></h3><button class="bol-ano" type="button"><small></small></button><span class="bol-item bol-item__num bol-item__data bol-item__extra bol-decada bol-decada__rotulo bol-decada__anos"></span></div>
+</Base>

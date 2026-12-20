@@ -1,0 +1,35 @@
+﻿SITE DO CPRv – COMO ABRIR EM OUTRO COMPUTADOR
+=============================================
+
+1. Coloque o pendrive no computador e abra a pasta "SITE CPRV".
+
+2. Dê dois cliques em:
+
+       ABRIR O SITE
+
+3. Vai abrir uma janela preta e, em seguida, o site no navegador.
+   Deixe a janela preta aberta enquanto estiver mostrando o site
+   (pode minimizar).
+
+4. Para encerrar, feche o navegador e a janela preta.
+
+
+OBSERVAÇÕES
+-----------
+• Não precisa extrair nada, nem internet, nem instalar programa,
+  nem senha de administrador.
+• Não apague nem mova a pasta "arquivos": é nela que está o site.
+• O site fica acessível só neste computador (endereço http://localhost:8080).
+  Ninguém da rede consegue acessar.
+• Se o Windows mostrar "O Windows protegeu o computador",
+  clique em "Mais informações" e depois em "Executar assim mesmo".
+• Se o navegador não abrir sozinho, abra o Chrome ou o Edge e digite
+  localhost:8080 (ou o endereço que aparecer na janela preta).
+• Para ficar mais rápido, copie a pasta "SITE CPRV" inteira para o
+  computador e abra de lá.
+• O botão "Encontrar a base mais próxima" usa a localização do computador;
+  em computadores de mesa ela pode não funcionar. A busca por cidade e por
+  rodovia/km funciona normalmente.
+• Links para Instagram e Google Maps precisam de internet.
+
+Versão de demonstração. A publicação oficial será feita no servidor da PM.
